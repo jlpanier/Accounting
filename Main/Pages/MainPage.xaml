@@ -65,6 +65,7 @@
             <Grid.GestureRecognizers>
                 <SwipeGestureRecognizer Direction="Left" Command="{Binding NextMonthCommand}" />
                 <SwipeGestureRecognizer Direction="Right" Command="{Binding PreviousMonthCommand}" />
+                <TapGestureRecognizer Command="{Binding ClickDateCommand}" CommandParameter="{Binding}" />
             </Grid.GestureRecognizers>
 
             <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto" Padding="0,10">

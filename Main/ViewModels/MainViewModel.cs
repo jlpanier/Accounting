@@ -1,4 +1,5 @@
 ﻿using Business;
+using CommunityToolkit.Maui.Extensions;
 using FFImageLoading.Helpers;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
@@ -8,6 +9,11 @@ namespace Main.ViewModels
 {
     public partial class MainViewModel : BaseAccountViewModel
     {
+        /// <summary>
+        /// Ajout d'un compte 
+        /// </summary>
+        public ICommand ClickDateCommand => new Command(OnDate);
+
         /// <summary>
         /// Ajout d'un compte 
         /// </summary>
@@ -22,17 +28,17 @@ namespace Main.ViewModels
         /// Révélation de la base de données 
         /// </summary>
         public ICommand ClickSendCommand => new Command(OnReveal);
-        
+
 
         /// <summary>
         /// Affichage de la période précédente
         /// </summary>
-        public ICommand PreviousMonthCommand { get; }
+        public ICommand PreviousMonthCommand => new Command(OnPreviousMonth);
 
         /// <summary>
         /// Affichage de la période suivante
         /// </summary>
-        public ICommand NextMonthCommand { get; }
+        public ICommand NextMonthCommand => new Command(OnNextMonth);
 
         /// <summary>
         /// Date d'affichage de la période 
@@ -176,8 +182,6 @@ namespace Main.ViewModels
         {
             Accounts = new ObservableCollection<IBaseAccountViewModel>();
             CurrentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-            PreviousMonthCommand = new Command(OnPreviousMonth);
-            NextMonthCommand = new Command(OnNextMonth);
         }
 
         /// <summary>
@@ -198,6 +202,28 @@ namespace Main.ViewModels
             {
                 CurrentDate = CurrentDate.AddMonths(1);
                 Load();
+            }
+        }
+
+        /// <summary>
+        /// Choisir un mois
+        /// </summary>
+        private async void OnDate()
+        {
+            try
+            {
+                var popup = new MonthPickerPopup(CurrentDate);
+                var result = await Shell.Current.CurrentPage.ShowPopupAsync(popup);
+
+                if (result != null && !result.WasDismissedByTappingOutsideOfPopup)
+                {
+                    CurrentDate = popup.SelectedDate;
+                    Load();
+                }
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
 

@@ -88,7 +88,7 @@ namespace Main.ViewModels
                 }
             }
         }
-        private string _rent = "";
+        private string _rent = "0";
 
         public EditScpiViewModel()
         {

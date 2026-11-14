@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="Main.Pages.MonthPickerPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Padding="0">
+
+    <Border StrokeShape="RoundRectangle 16" Padding="12">
+
+        <VerticalStackLayout Spacing="12">
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <Button Text="◀" Clicked="PreviousYearClicked" />
+
+                <Label Grid.Column="1"
+                       x:Name="YearLabel"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       FontSize="20"
+                       FontAttributes="Bold" />
+
+                <Button Grid.Column="2" Text="▶" Clicked="NextYearClicked" />
+
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+
+                <Button Grid.Row="0" Grid.Column="0" Text="Jan" Clicked="MonthClicked" CommandParameter="1"/>
+                <Button Grid.Row="0" Grid.Column="1" Text="Fév" Clicked="MonthClicked" CommandParameter="2"/>
+                <Button Grid.Row="0" Grid.Column="2" Text="Mar" Clicked="MonthClicked" CommandParameter="3"/>
+
+                <Button Grid.Row="1" Grid.Column="0" Text="Avr" Clicked="MonthClicked" CommandParameter="4"/>
+                <Button Grid.Row="1" Grid.Column="1" Text="Mai" Clicked="MonthClicked" CommandParameter="5"/>
+                <Button Grid.Row="1" Grid.Column="2" Text="Juin" Clicked="MonthClicked" CommandParameter="6"/>
+
+                <Button Grid.Row="2" Grid.Column="0" Text="Juil" Clicked="MonthClicked" CommandParameter="7"/>
+                <Button Grid.Row="2" Grid.Column="1" Text="Aoû" Clicked="MonthClicked" CommandParameter="8"/>
+                <Button Grid.Row="2" Grid.Column="2" Text="Sep" Clicked="MonthClicked" CommandParameter="9"/>
+
+                <Button Grid.Row="3" Grid.Column="0" Text="Oct" Clicked="MonthClicked" CommandParameter="10"/>
+                <Button Grid.Row="3" Grid.Column="1" Text="Nov" Clicked="MonthClicked" CommandParameter="11"/>
+                <Button Grid.Row="3" Grid.Column="2" Text="Déc" Clicked="MonthClicked" CommandParameter="12"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</toolkit:Popup>
