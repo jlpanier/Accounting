@@ -46,6 +46,7 @@ namespace Main
             builder.Services.AddSingleton<AccountTypeToTextConverter>();
             builder.Services.AddSingleton<EqualsConverter>();
             builder.Services.AddSingleton<AccountTypeToTextConverter>();
+            builder.Services.AddSingleton<Main.Services.IMailService, Main.Services.MailService>();
 
             builder.Services.AddTransient<MainViewModel>();
 

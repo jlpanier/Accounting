@@ -58,7 +58,8 @@
 
     </ContentPage.Resources>
 
-    <ScrollView Margin="10" BackgroundColor="AliceBlue">
+    <Grid>
+        <ScrollView Margin="10" BackgroundColor="AliceBlue">
         <Grid BackgroundColor="AliceBlue" RowDefinitions="Auto, Auto, Auto, Auto, Auto">
 
             <!-- Zone de swipe -->
@@ -221,21 +222,47 @@
                     TextColor="White"
                     Command="{Binding ClickAddCommandd}" />
 
-                <Button Text="Configuration" Grid.Column="1"
-                    Margin="12,0,12,0"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding ClickSettingsCommand}" />
-
-                <Button Text="Download" Grid.Column="2"
-                    Margin="12,0,12,0"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding ClickSendCommand}" />
             </Grid>
             
         </Grid>
     </ScrollView>
+        <!-- ================= -->
+        <!--   BOUTON FIXE     -->
+        <!-- ================= -->
+
+        <Border
+            Background="Transparent"
+            StrokeThickness="0"
+            Stroke="Transparent"
+            Padding="6"
+            VerticalOptions="End"
+            HorizontalOptions="Start"
+            Margin="15,0,0,65"
+            IsVisible="{Binding MenuVisible}">
+
+            <VerticalStackLayout Spacing="6" BackgroundColor="white">
+
+                <Button Text="🆕 Nouveau" Command="{Binding ClickAddCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="📦 Externaliser" Command="{Binding ClickRevealCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="📧 Mail" Command="{Binding ClickSendCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="⚙️ Configuration" Command="{Binding ClickSettingsCommand}" Style="{StaticResource ButtonMenu}" />
+
+            </VerticalStackLayout>
+        </Border>
+        <Button
+            HeightRequest="48"
+            WidthRequest="48"
+            CornerRadius="24"
+            BorderColor="{StaticResource Stroke}"
+            BackgroundColor="{StaticResource Background}"
+            BorderWidth="1"
+            Text="☷"
+            TextColor="{StaticResource Primary}"
+            VerticalOptions="End"
+            HorizontalOptions="Start"
+            Margin="20"
+            Padding="0"
+            Command="{Binding ClicMenu}" />
+
+    </Grid>
 </ContentPage>

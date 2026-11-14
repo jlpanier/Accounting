@@ -13,6 +13,14 @@
     <Color x:Key="SecondaryDarkText">#9880e5</Color>
     <Color x:Key="Tertiary">#2B0B98</Color>
 
+    <Color x:Key="Background">#C3C3C3</Color>
+    <Color x:Key="SecondaryBackground">#17171a</Color>
+    <Color x:Key="TextPrimary">#512BD4</Color>
+    <Color x:Key="TextSecondary">#DFD8F7</Color>
+    <Color x:Key="Stroke">#512BD4</Color>
+    <Color x:Key="Shadow">#00000020</Color>
+    
+
     <Color x:Key="DarkBackground">#17171a</Color>
     <Color x:Key="LightOnDarkBackground">#C3C3C3</Color>
     <Color x:Key="LightBackground">#F2F2F2</Color>
