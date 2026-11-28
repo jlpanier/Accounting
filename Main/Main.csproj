@@ -120,6 +120,9 @@
 	  <Compile Update="Pages\EditBalancePage.xaml.cs">
 	    <DependentUpon>EditBalancePage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Pages\TaxesPage.xaml.cs">
+	    <DependentUpon>TaxesPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Templates\PeeTemplate.xaml.cs">
 	    <DependentUpon>PeeTemplate.xaml</DependentUpon>
 	  </Compile>
@@ -159,6 +162,9 @@
 	  <MauiXaml Update="Pages\EditSettingPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\EditTaxLinePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditTransferPeaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -184,6 +190,12 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\SharePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\TaxesPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\TaxLinesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Templates\PeaTemplate.xaml">

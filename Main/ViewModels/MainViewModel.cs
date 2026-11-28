@@ -51,6 +51,11 @@ namespace Main.ViewModels
         public ICommand NextMonthCommand => new Command(OnNextMonth);
 
         /// <summary>
+        /// Affichage de la période suivante
+        /// </summary>
+        public ICommand ClickTaxCommand => new Command(OnTax);
+
+        /// <summary>
         /// Date d'affichage de la période 
         /// </summary>
         public DateTime CurrentDate
@@ -317,6 +322,22 @@ namespace Main.ViewModels
 
                 await ServiceHelper.GetService<IMailService>()!.SendMailAsync();
                 await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(Business.Settings.Instance.Name, "Mail envoyé avec succès", "Ok");
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Ecran des impôts 
+        /// </summary>
+        private async void OnTax()
+        {
+            try
+            {
+                MenuVisible = false;
+                await Shell.Current.GoToAsync(nameof(TaxesPage));
             }
             catch (Exception ex)
             {

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Main.ViewModels"
+             x:Class="Main.Pages.TaxesPage"
+             Background="{StaticResource Background}"
+             Title="">
+    
+    <VerticalStackLayout>
+    
+        <CarouselView ItemsSource="{Binding Taxes}">
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+                        <Label Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+                        <Border Style="{StaticResource StyleBorder}">
+
+                            <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0">
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <VerticalStackLayout Spacing="0">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" >
+                                                <Label Grid.Column="0" Text="{Binding Reference}" Style="{StaticResource LabelItem}" FontAttributes="Bold"/>
+                                                <Label Grid.Column="1" Text="{Binding Desc}" Style="{StaticResource LabelItem}"  />
+                                                <Label Grid.Column="2" Text="{Binding Amount, StringFormat='{0:N2} €'}" Style="{StaticResource LabelItemAmount}" />
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+
+        </CarouselView>
+
+        <!--<IndicatorView
+            x:Name="indicator"
+            IndicatorColor="LightGray"
+            SelectedIndicatorColor="Blue" />-->
+        <HorizontalStackLayout>
+            <Button Style="{StaticResource FloatingButtonMenu}" Text="🔄" HorizontalOptions="Start" Command="{Binding ClicInit}" />
+            <Button Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClicAdd}" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

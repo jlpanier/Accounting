@@ -15,20 +15,28 @@ namespace Business
         public enum AccountType 
         {
             [StringValue("Compte chèque")]
+            [CodeValue("CDV")]
             Cheque,
             [StringValue("Compte épargne")]
+            [CodeValue("CE")]
             Saving,
             [StringValue("Plan Epargne Action")]
+            [CodeValue("PEA")]
             PEA,
             [StringValue("Plan Epargne Salarial")]
+            [CodeValue("PEE")]
             PEE,
             [StringValue("Assurance Vie")]
+            [CodeValue("PER")]
             AssuranceVie,
             [StringValue("Bien immobilier (SCPI)")]
+            [CodeValue("SCPI")]
             SCPI,
             [StringValue("Appartement / bien immobilier")]
+            [CodeValue("RENT")]
             Appartment,
             [StringValue("Overview")]
+            [CodeValue("OVW")]
             Overview
         }
 

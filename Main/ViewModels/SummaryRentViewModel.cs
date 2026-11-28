@@ -336,7 +336,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditRentPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = Item?.BankAccountId ?? 0,
-                ["EffectiveOn"] = EffectiveOn,
+                ["Description"] = EffectiveOn,
             });
         }
 

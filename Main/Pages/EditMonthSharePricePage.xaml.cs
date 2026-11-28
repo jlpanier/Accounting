@@ -12,7 +12,7 @@ public partial class EditMonthSharePricePage : ContentPage, IQueryAttributable
         if (BindingContext is EditMonthSharePriceViewModel vm)
         {
             if (query.TryGetValue("BankAccountId", out var objBankAccountId) && objBankAccountId is int bankAccountId
-                && query.TryGetValue("EffectiveOn", out var objEffectiveOn) && objEffectiveOn is DateTime effectiveOn
+                && query.TryGetValue("Description", out var objEffectiveOn) && objEffectiveOn is DateTime effectiveOn
                 && query.TryGetValue("ShareId", out var objShareId) && objShareId is int shareId
                 )
             {

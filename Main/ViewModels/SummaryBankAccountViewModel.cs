@@ -119,7 +119,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditBalancePage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["EffectiveOn"] = EffectiveOn,
+                ["Description"] = EffectiveOn,
             });
         }
     }

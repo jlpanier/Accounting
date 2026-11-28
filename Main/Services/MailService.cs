@@ -48,14 +48,7 @@ namespace Main.Services
                 }
 #endif
             }
-            //// Ajout des PDF
-            //foreach (var pdfFile in pdfFiles)
-            //{
-            //    if (File.Exists(pdfFile))
-            //    {
-            //        builder.Attachments.Add(pdfFile);
-            //    }
-            //}
+
             message.Body = builder.ToMessageBody();
 
             using var client = new SmtpClient();
@@ -67,13 +60,7 @@ namespace Main.Services
 
                 var cert2 = certificate as X509Certificate2;
 
-                if (cert2 != null &&
-                    cert2.Subject.Contains("smtp.gmail.com"))
-                {
-                    return true;
-                }
-
-                return false;
+                return cert2 != null && cert2.Subject.Contains("smtp.gmail.com");
             };
 
             await client.ConnectAsync(

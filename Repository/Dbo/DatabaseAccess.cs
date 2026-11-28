@@ -75,7 +75,7 @@ namespace Repository.Dbo
         {
             lock (dbLock)
             {
-                return Db.Query<AccountBalanceEntity>("SELECT * FROM ACCOUNT_BALANCE WHERE BankAccountId = ? and EffectiveOn = ?", id, effectiveOn);
+                return Db.Query<AccountBalanceEntity>("SELECT * FROM ACCOUNT_BALANCE WHERE BankAccountId = ? and Description = ?", id, effectiveOn);
             }
         }
 
@@ -165,6 +165,7 @@ namespace Repository.Dbo
                 return Db.Query<MonthlyRentEntity>("SELECT * FROM RENT WHERE AppartmentId = ?", id);
             }
         }
+
         /// <summary>
         /// Chargement de la configuration
         /// </summary>
@@ -173,6 +174,17 @@ namespace Repository.Dbo
             lock (dbLock)
             {
                 return Db.Query<SettingsEntity>("SELECT * FROM SETTINGS");
+            }
+        }
+
+        /// <summary>
+        /// Lignes de la déclaration des revenus d'impôt
+        /// </summary>
+        public IEnumerable<TaxLineDefinitionEntity> GetTaxLineDefinition()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<TaxLineDefinitionEntity>("SELECT * FROM TAXDEFINITIONS");
             }
         }
     }

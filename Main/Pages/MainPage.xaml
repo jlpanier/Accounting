@@ -209,20 +209,7 @@
                     VerticalOptions="Fill"
                     />
 
-
             </Border>
-
-            <Grid   Grid.Row="4" ColumnDefinitions="*,*,*" Margin="0,24,0,24" >
-                
-                <Button Grid.Column="0"
-                    Margin="0,0,12,0"
-                    Text="Nouveau"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding ClickAddCommandd}" />
-
-            </Grid>
             
         </Grid>
     </ScrollView>
@@ -242,6 +229,7 @@
 
             <VerticalStackLayout Spacing="6" BackgroundColor="white">
 
+                <Button Text="💸 Impôt" Command="{Binding ClickTaxCommand}" Style="{StaticResource ButtonMenu}" />
                 <Button Text="🆕 Nouveau" Command="{Binding ClickAddCommand}" Style="{StaticResource ButtonMenu}" />
                 <Button Text="📦 Externaliser" Command="{Binding ClickRevealCommand}" Style="{StaticResource ButtonMenu}" />
                 <Button Text="📧 Mail" Command="{Binding ClickSendCommand}" Style="{StaticResource ButtonMenu}" />
@@ -249,20 +237,7 @@
 
             </VerticalStackLayout>
         </Border>
-        <Button
-            HeightRequest="48"
-            WidthRequest="48"
-            CornerRadius="24"
-            BorderColor="{StaticResource Stroke}"
-            BackgroundColor="{StaticResource Background}"
-            BorderWidth="1"
-            Text="☷"
-            TextColor="{StaticResource Primary}"
-            VerticalOptions="End"
-            HorizontalOptions="Start"
-            Margin="20"
-            Padding="0"
-            Command="{Binding ClicMenu}" />
+        <Button Style="{StaticResource FloatingButtonMenu}" Command="{Binding ClicMenu}" />
 
     </Grid>
 </ContentPage>

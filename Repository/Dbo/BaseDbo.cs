@@ -87,6 +87,7 @@ namespace Repository.Dbo
             CreateTable<PriceShareEntity>();
             CreateTable<MonthlyRentEntity>();
             CreateTable<SettingsEntity>();
+            CreateTable<TaxLineDefinitionEntity>();
         }
 
         /// <summary>

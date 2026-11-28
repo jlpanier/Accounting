@@ -354,7 +354,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(HistoricAppartmentPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["EffectiveOn"] = EffectiveOn,
+                ["Description"] = EffectiveOn,
             });
         }
     }
