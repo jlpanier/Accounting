@@ -6,6 +6,14 @@ namespace Main
 {
     public partial class App : Application
     {
+        public const string BankAccountId = "BankAccountId";
+        public const string EffectiveOn = "EffectiveOn";
+
+        public const string AccountTypes = "AccountTypes";
+
+        public const string Key = "Key";
+        public const string ShareId = "ShareId";
+
         public App()
         {
             InitializeComponent();

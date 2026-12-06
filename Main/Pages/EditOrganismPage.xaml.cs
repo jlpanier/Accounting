@@ -16,7 +16,7 @@ public partial class EditOrganismPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is EditOrganismViewModel vm)
         {
-            if (query.TryGetValue("Id", out var objid) && objid is int id)
+            if (query.TryGetValue(App.Key, out var objid) && objid is int id)
             {
                 vm.Init(id);
             }

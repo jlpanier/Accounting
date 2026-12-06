@@ -66,7 +66,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditOrganismPage)}", new Dictionary<string, object>
             {
-                ["Id"] = item.Id,
+                [App.Key] = item.Id,
             });
         }
     }

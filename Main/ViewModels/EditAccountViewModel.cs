@@ -180,7 +180,7 @@ namespace Main.ViewModels
             {
                 await Shell.Current.GoToAsync(nameof(SelectTypeAccountPage), new Dictionary<string, object>
                 {
-                    { "accounttype", SelectedAccountType }
+                    { App.AccountTypes, SelectedAccountType }
                 });
             }
             catch (Exception ex)
@@ -198,7 +198,7 @@ namespace Main.ViewModels
             {
                 await Shell.Current.GoToAsync(nameof(ListOrganismPage), new Dictionary<string, object>
                 {
-                    { "bankAccountId", BankAccountId }
+                    { App.BankAccountId, BankAccountId }
                 });
             }
             catch (Exception ex)

@@ -11,7 +11,7 @@ public partial class SharePage : ContentPage, IQueryAttributable
     {
         if (BindingContext is ShareViewModel vm)
         {
-            if (query.TryGetValue("shareId", out var objshare) && objshare is int shareId)
+            if (query.TryGetValue(App.ShareId, out var objshare) && objshare is int shareId)
             {
                 vm.Init(shareId);
             }

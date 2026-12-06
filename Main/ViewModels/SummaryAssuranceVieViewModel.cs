@@ -116,7 +116,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditAccountPage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = BankAccount?.BankAccountId ?? 0,
+                [App.BankAccountId] = BankAccount?.BankAccountId ?? 0,
             });
         }
 
@@ -127,8 +127,8 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditBalancePage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = BankAccount?.BankAccountId ?? 0,
-                ["Amount"] = EffectiveOn,
+                [App.BankAccountId] = BankAccount?.BankAccountId ?? 0,
+                [App.EffectiveOn] = EffectiveOn,
             });
         }
 

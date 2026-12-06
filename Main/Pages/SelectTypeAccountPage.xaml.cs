@@ -10,18 +10,10 @@ public partial class SelectTypeAccountPage : ContentPage, IQueryAttributable
     /// </summary>
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (BindingContext is SelectTypeAccountViewModel vm && query.TryGetValue("accounttype", out var obj) && obj is AccountType item)
+        if (BindingContext is SelectTypeAccountViewModel vm && query.TryGetValue(App.AccountTypes, out var obj) && obj is AccountType item)
         {
             vm.Init(item);
         }
-    }
-
-    /// <summary>
-    /// customize behavior immediately prior to the page becoming visible.
-    /// </summary>
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
     }
 
     public SelectTypeAccountPage()

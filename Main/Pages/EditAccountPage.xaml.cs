@@ -14,11 +14,11 @@ public partial class EditAccountPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is EditAccountViewModel vm)
         {
-            if (query.TryGetValue("BankAccountId", out var objBankAccount) && objBankAccount is int bankAccountId)
+            if (query.TryGetValue(App.BankAccountId, out var objBankAccount) && objBankAccount is int bankAccountId)
             {
                 vm.Init(bankAccountId);
             }
-            if (query.TryGetValue("AccountTypes", out var objAccountType) && objAccountType is Business.BaseAccount.AccountType accountType)
+            if (query.TryGetValue(App.AccountTypes, out var objAccountType) && objAccountType is Business.BaseAccount.AccountType accountType)
             {
                 vm.Init(accountType);
             }

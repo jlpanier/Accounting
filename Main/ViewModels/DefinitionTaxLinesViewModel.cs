@@ -96,7 +96,7 @@ namespace Main.ViewModels
             {
                 await Shell.Current.GoToAsync(nameof(EditDefinitionTaxLinePage), new Dictionary<string, object>
                 {
-                    ["Id"] = item.Id,
+                    [App.Key] = item.Id,
                 });
             }
             catch (Exception ex)

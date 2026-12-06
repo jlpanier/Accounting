@@ -11,7 +11,7 @@ public partial class EditLineDeclarationPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is EditLineDeclarationViewModel vm)
         {
-            if (query.TryGetValue("Key", out var objId) && objId is int id)
+            if (query.TryGetValue(App.Key, out var objId) && objId is int id)
             {
                 vm.Init(id);
             }

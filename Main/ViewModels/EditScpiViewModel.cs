@@ -167,8 +167,8 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(HistoricScpiPage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = BankAccountId,
-                ["EffectiveOn"] = EffectiveOn,
+                [App.BankAccountId] = BankAccountId,
+                [App.EffectiveOn] = EffectiveOn,
             });
         }
     }

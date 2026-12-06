@@ -189,7 +189,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditAccountPage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = Item?.BankAccountId ?? 0,
+                [App.BankAccountId] = Item?.BankAccountId ?? 0,
             });
         }
 
@@ -200,8 +200,8 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(MonthlyPeaPage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = Item?.BankAccountId ?? 0,
-                ["Amount"] = EffectiveOn,
+                [App.BankAccountId] = Item?.BankAccountId ?? 0,
+                [App.EffectiveOn] = EffectiveOn,
             });
         }
     }

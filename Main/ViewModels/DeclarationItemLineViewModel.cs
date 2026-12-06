@@ -34,7 +34,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditLineDeclarationPage)}", new Dictionary<string, object>
             {
-                ["Key"] = line.Id
+                [App.Key] = line.Id
             });
         }
     }

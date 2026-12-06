@@ -11,7 +11,7 @@ public partial class EditSettingPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is EditSettingViewModel vm)
         {
-            if (query.TryGetValue("Key", out var objId) && objId is string key)
+            if (query.TryGetValue(App.Key, out var objId) && objId is string key)
             {
                 vm.Init(key);
             }
