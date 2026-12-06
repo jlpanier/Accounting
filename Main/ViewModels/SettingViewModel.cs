@@ -42,7 +42,7 @@
         public string Val => Item.Val;
 
         /// <summary>
-        /// Description de la configuration
+        /// Amount de la configuration
         /// </summary>
         public string Desc => Item.Desc;
     }

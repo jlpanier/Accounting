@@ -18,6 +18,11 @@ namespace Business
         string Label { get; }
 
         /// <summary>
+        /// Type et label du compte bancaire
+        /// </summary>
+        string Name { get; }
+
+        /// <summary>
         /// Numéro du compte bancaire
         /// </summary>
         string AccountNo { get; }

@@ -169,7 +169,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditTransferPeaPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["Description"] = EffectiveOn,
+                ["EffectiveOn"] = EffectiveOn,
             });
         }
 
@@ -181,7 +181,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditPurchasePeaPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["Description"] = EffectiveOn,
+                ["Amount"] = EffectiveOn,
             });
         }
 
@@ -193,7 +193,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditSellPeaPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["Description"] = EffectiveOn,
+                ["Amount"] = EffectiveOn,
             });
         }
 
@@ -205,7 +205,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditDividendePeaPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["Description"] = EffectiveOn,
+                ["Amount"] = EffectiveOn,
             });
         }
 
@@ -228,7 +228,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(EditMonthSharePricePage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = BankAccountId,
-                ["Description"] = EffectiveOn,
+                ["Amount"] = EffectiveOn,
                 ["ShareId"] = shareId,
             });
         }
@@ -243,7 +243,7 @@ namespace Main.ViewModels
                 await Shell.Current.GoToAsync($"{nameof(EditTransferPeaPage)}", new Dictionary<string, object>
                 {
                     ["BankAccountId"] = BankAccountId,
-                    ["Description"] = EffectiveOn,
+                    ["Amount"] = EffectiveOn,
                     ["Key"] = transaction.Id,
                 });
             }
@@ -254,7 +254,7 @@ namespace Main.ViewModels
                     await Shell.Current.GoToAsync($"{nameof(EditPurchasePeaPage)}", new Dictionary<string, object>
                     {
                         ["BankAccountId"] = BankAccountId,
-                        ["Description"] = EffectiveOn,
+                        ["Amount"] = EffectiveOn,
                         ["Key"] = transaction.Id,
                     });
                 }
@@ -263,7 +263,7 @@ namespace Main.ViewModels
                     await Shell.Current.GoToAsync($"{nameof(EditSellPeaPage)}", new Dictionary<string, object>
                     {
                         ["BankAccountId"] = BankAccountId,
-                        ["Description"] = EffectiveOn,
+                        ["Amount"] = EffectiveOn,
                         ["Key"] = transaction.Id,
                     });
                 }
@@ -273,7 +273,7 @@ namespace Main.ViewModels
                 await Shell.Current.GoToAsync($"{nameof(EditDividendePeaPage)}", new Dictionary<string, object>
                 {
                     ["BankAccountId"] = BankAccountId,
-                    ["Description"] = EffectiveOn,
+                    ["Amount"] = EffectiveOn,
                     ["Key"] = transaction.Id,
                 });
             }

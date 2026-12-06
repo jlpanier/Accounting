@@ -41,6 +41,7 @@ namespace Repository.Entities
         }
         private int _Id;
 
+
         [Column("Declaration")]
         public string Declaration
         {
@@ -87,20 +88,35 @@ namespace Repository.Entities
         }
         private string _description = "";
 
-        [Column("Account")]
-        public string Account
+        [Column("Support")]
+        public string Support
         {
-            get { return _account; }
+            get { return _support; }
             set
             {
-                if (_account != value)
+                if (_support != value)
                 {
-                    _account = value;
-                    NotifyPropertyChanged(nameof(Account));
+                    _support = value;
+                    NotifyPropertyChanged(nameof(Support));
                 }
             }
         }
-        private string _account = "";
+        private string _support = "";
+
+        [Column("AccountType")]
+        public string AccountType
+        {
+            get { return _accountType; }
+            set
+            {
+                if (_accountType != value)
+                {
+                    _accountType = value;
+                    NotifyPropertyChanged(nameof(AccountType));
+                }
+            }
+        }
+        private string _accountType = "";
 
         [Column("LineOrder")]
         public int Order

@@ -13,7 +13,7 @@ public partial class EditDividendePeaPage : ContentPage, IQueryAttributable
         {
             if (query.TryGetValue("BankAccountId", out var objId) && objId is int bankAccountId)
             {
-                if (query.TryGetValue("Description", out var objDate) && objDate is DateTime effectiveOn)
+                if (query.TryGetValue("EffectiveOn", out var objDate) && objDate is DateTime effectiveOn)
                 {
                     if (query.TryGetValue("Key", out var objkey) && objkey is int key)
                     {

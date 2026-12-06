@@ -3,6 +3,9 @@ using Repository.Entities;
 
 namespace Business
 {
+    /// <summary>
+    /// Gestion de l' appartement
+    /// </summary>
     public class Appartement: BaseAccount
     {
         /// <summary>

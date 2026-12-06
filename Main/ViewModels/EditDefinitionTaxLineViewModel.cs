@@ -7,7 +7,7 @@ using static Business.BaseAccount;
 
 namespace Main.ViewModels
 {
-    public class EditTaxLineViewModel:BaseViewModel
+    public class EditDefinitionTaxLineViewModel:BaseViewModel
     {
         /// <summary>
         /// Sauvegarde des données
@@ -69,7 +69,7 @@ namespace Main.ViewModels
         private string _reference = "";
 
         /// <summary>
-        /// Description de la ligne
+        /// Amount de la ligne
         /// </summary>
         public string Description
         {
@@ -85,13 +85,29 @@ namespace Main.ViewModels
         }
         private string _description = "";
 
+        /// <summary>
+        /// Support / aide à la saisie
+        /// </summary>
+        public string Support
+        {
+            get => _support;
+            set
+            {
+                if (_support != value)
+                {
+                    _support = value;
+                    NotifyPropertyChanged(nameof(Support));
+                }
+            }
+        }
+        private string _support = "";
 
         /// <summary>
         /// Types des comptes impactés
         /// </summary>
         public ObservableCollection<AccountTypeItem> AccountTypes { get; }
 
-        public EditTaxLineViewModel()
+        public EditDefinitionTaxLineViewModel()
         {
             AccountTypes = new ObservableCollection<AccountTypeItem>();
             foreach (AccountType type in Enum.GetValues(typeof(AccountType)))
@@ -117,16 +133,17 @@ namespace Main.ViewModels
         public void Init(int linetaxid)
         {
             _lineTaxId = linetaxid;
-            var line = TaxLineDefinition.All.FirstOrDefault(_=>_.Id == _lineTaxId);
+            var line = DefinitionTaxLine.All.FirstOrDefault(_=>_.Id == _lineTaxId);
             if (line !=null)
             {
                 Declaration = line.Declaration;
                 Reference = line.Reference;
-                Description = line.Desc;
+                Description = line.Description;
+                Support = line.Support;
                 
                 foreach(var accounttype in AccountTypes)
                 {
-                    if (line.AccountType.Any(_ => _.GetCodeValue() == accounttype.Code))
+                    if (line.AccountTypes.Any(_ => _.GetCodeValue() == accounttype.Code))
                     {
                         accounttype.IsSelected = true;
                     }
@@ -141,14 +158,14 @@ namespace Main.ViewModels
         {
             try
             {
-                var line = TaxLineDefinition.All.FirstOrDefault(_ => _.Id == _lineTaxId);
+                var line = DefinitionTaxLine.All.FirstOrDefault(_ => _.Id == _lineTaxId);
                 if (line != null)
                 {
                     line.Save(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_ => _.Type));
                 }
                 else
                 {
-                    TaxLineDefinition.Create(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_=>_.Type));
+                    DefinitionTaxLine.Create(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_=>_.Type));
                 }
                 await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
@@ -171,7 +188,7 @@ namespace Main.ViewModels
         /// </summary>
         public async void OnDelete()
         {
-            var line = TaxLineDefinition.All.FirstOrDefault(_ => _.Id == _lineTaxId);
+            var line = DefinitionTaxLine.All.FirstOrDefault(_ => _.Id == _lineTaxId);
             if (line != null)
             {
                 line.Delete();

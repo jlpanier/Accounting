@@ -337,7 +337,7 @@ namespace Main.ViewModels
             try
             {
                 MenuVisible = false;
-                await Shell.Current.GoToAsync(nameof(TaxesPage));
+                await Shell.Current.GoToAsync(nameof(TaxPage));
             }
             catch (Exception ex)
             {

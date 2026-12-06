@@ -1,19 +1,21 @@
+using Business;
 using Main.ViewModels;
 
 namespace Main.Pages;
 
-public partial class TaxLinesPage : ContentPage
+public partial class TaxPage : ContentPage
 {
-	public TaxLinesPage()
+	public TaxPage()
 	{
 		InitializeComponent();
-	}
+		BindingContext = new TaxViewModel(new Tax(DateTime.Now.Year));
+    }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
 
-        if (BindingContext is TaxLinesViewModel vm)
+        if (BindingContext is TaxViewModel vm)
         {
             vm.Init();
         }

@@ -81,6 +81,23 @@ namespace Main.ViewModels
         private string _accountNo = "";
 
         /// <summary>
+        /// Companie
+        /// </summary>
+        public string Organism
+        {
+            get => _organism;
+            set
+            {
+                if (_organism != value)
+                {
+                    _organism = value;
+                    NotifyPropertyChanged(nameof(Organism));
+                }
+            }
+        }
+        private string _organism = "";
+
+        /// <summary>
         /// Date de début validation du compte
         /// </summary>
         public DateTime StartDate

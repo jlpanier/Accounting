@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Main.Pages.EditLineDeclarationPage"
+             xmlns:vm="clr-namespace:Main.ViewModels"
+             Title="">
+
+    <ContentPage.BindingContext>
+        <vm:EditLineDeclarationViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+            <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}" />
+            <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}" />
+
+            <Border Grid.Row="2" Style="{StaticResource StyleBorder}" Margin="12">
+                <Label Text="{Binding Declaration}" Style="{StaticResource LabelHeader}" />
+            </Border>
+
+
+            <Border Grid.Row="3" Style="{StaticResource StyleBorder}" IsVisible="{Binding IsVisibleAccount}" Margin="12">
+                <Label Text="{Binding Account}" Style="{StaticResource LabelHeader}" />
+            </Border>
+
+
+            <Border Grid.Row="4" Style="{StaticResource StyleBorder}" Margin="12">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" Text="{Binding Reference}" Style="{StaticResource LabelTaxReference}" />
+                    <Label Grid.Column="1" Text="{Binding Desc}" Style="{StaticResource LabelItem}" />
+                    <Entry Grid.Column="2" Placeholder="Montant" Text="{Binding Amount, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="5" Style="{StaticResource StyleBorderEdit}" Margin="12">
+                <VerticalStackLayout >
+                    <Label Text="Note" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Note" Text="{Binding Note, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid Grid.Row="6" HorizontalOptions="Center" Margin="12">
+                <Border Style="{StaticResource StyleBorderValidation}">
+                    <HorizontalStackLayout Margin="0" Spacing="24">
+                        <Button 
+                            Style="{StaticResource ButtonValidation}"
+                            Command="{Binding ClickSave}" />
+
+                        <Button 
+                            Style="{StaticResource ButtonAnnuler}"
+                            Command="{Binding ClickCancel}" />
+
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

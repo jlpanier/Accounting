@@ -120,8 +120,20 @@
 	  <Compile Update="Pages\EditBalancePage.xaml.cs">
 	    <DependentUpon>EditBalancePage.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Pages\TaxesPage.xaml.cs">
-	    <DependentUpon>TaxesPage.xaml</DependentUpon>
+	  <Compile Update="Pages\DefinitionTaxLinesPage.xaml.cs">
+	    <DependentUpon>DefinitionTaxLinesPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Pages\EditDefinitionTaxLinePage.xaml.cs">
+	    <DependentUpon>EditDefinitionTaxLinePage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Pages\TaxPage.xaml.cs">
+	    <DependentUpon>TaxPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Templates\DeclarationSubTotalTemplate.xaml.cs">
+	    <DependentUpon>DeclarationSubTotalTemplate.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Templates\DeclarationHeaderItemTemplate.xaml.cs">
+	    <DependentUpon>DeclarationHeaderItemTemplate.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="Templates\PeeTemplate.xaml.cs">
 	    <DependentUpon>PeeTemplate.xaml</DependentUpon>
@@ -133,6 +145,9 @@
 
 	<ItemGroup>
 	  <MauiXaml Update="Pages\EditDividendePeaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\EditLineDeclarationPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditMonthSharePricePage.xaml">
@@ -162,7 +177,7 @@
 	  <MauiXaml Update="Pages\EditSettingPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\EditTaxLinePage.xaml">
+	  <MauiXaml Update="Pages\EditDefinitionTaxLinePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditTransferPeaPage.xaml">
@@ -192,10 +207,28 @@
 	  <MauiXaml Update="Pages\SharePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\TaxesPage.xaml">
+	  <MauiXaml Update="Pages\TaxPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Pages\TaxLinesPage.xaml">
+	  <MauiXaml Update="Pages\DefinitionTaxLinesPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\DeclarationSubTotalTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\DeclarationHeaderItemTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\DeclarationItemTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\DeclarationLineTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\DeclarationSubItemTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\DeclarationTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Templates\PeaTemplate.xaml">

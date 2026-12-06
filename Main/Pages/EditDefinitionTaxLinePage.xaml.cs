@@ -2,7 +2,7 @@ using Main.ViewModels;
 
 namespace Main.Pages;
 
-public partial class EditTaxLinePage : ContentPage, IQueryAttributable
+public partial class EditDefinitionTaxLinePage : ContentPage, IQueryAttributable
 {
 
     /// <summary>
@@ -10,7 +10,7 @@ public partial class EditTaxLinePage : ContentPage, IQueryAttributable
     /// </summary>
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (BindingContext is EditTaxLineViewModel vm)
+        if (BindingContext is EditDefinitionTaxLineViewModel vm)
         {
             if (query.TryGetValue("Id", out var objId) && objId is int taxid)
             {
@@ -19,7 +19,7 @@ public partial class EditTaxLinePage : ContentPage, IQueryAttributable
         }
     }
 
-    public EditTaxLinePage()
+    public EditDefinitionTaxLinePage()
 	{
 		InitializeComponent();
 	}

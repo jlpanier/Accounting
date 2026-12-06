@@ -23,7 +23,7 @@ namespace Main.ViewModels
         public string Month => Item.EffectiveOn.ToString("MMMM yyyy");
 
         /// <summary>
-        /// CanDelete 
+        /// Year 
         /// </summary>
         public double Balance => Item.Balance;
 

@@ -5,11 +5,11 @@ namespace Main.ViewModels
 {
     public class LigneDeclarationViewModel : BaseViewModel
     {
-        public static LigneDeclarationViewModel From(TaxLineDefinition item) => new LigneDeclarationViewModel()
+        public static LigneDeclarationViewModel From(DefinitionTaxLine item) => new LigneDeclarationViewModel()
         {
             Amount = 0,
             Declaration = item.Declaration,
-            Desc = item.Desc,
+            Desc = item.Description,
             Reference = item.Reference
         };
 

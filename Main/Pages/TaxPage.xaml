@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Main.ViewModels"
+             xmlns:selectors="clr-namespace:Main.Templates"
+             xmlns:templates="clr-namespace:Main.Templates"
+             x:Class="Main.Pages.TaxPage"
+             Background="{StaticResource Background}"
+             Title="Imposition">
+
+    <ContentPage.BindingContext>
+        <vm:TaxViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+
+        <!-- ===================== -->
+        <!--   TEMPLATES PAR TYPE  -->
+        <!-- ===================== -->
+
+        <DataTemplate x:Key="DeclarationTemplate">
+            <templates:DeclarationTemplate />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationHeaderItemTemplate">
+            <templates:DeclarationHeaderItemTemplate />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationItemTemplate">
+            <templates:DeclarationItemTemplate />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationSubItemTemplate">
+            <templates:DeclarationSubItemTemplate />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationSubTotalTemplate">
+            <templates:DeclarationSubTotalTemplate />
+        </DataTemplate>
+        
+        <!-- ===================== -->
+        <!--   TEMPLATE SELECTOR   -->
+        <!-- ===================== -->
+
+        <selectors:DeclarationTemplateSelector 
+            x:Key="DeclarationSelector"
+            DeclarationTemplate="{StaticResource DeclarationTemplate}"
+            DeclarationHeaderItemTemplate="{StaticResource DeclarationHeaderItemTemplate}" 
+            DeclarationItemTemplate="{StaticResource DeclarationItemTemplate}" 
+            DeclarationSubItemTemplate="{StaticResource DeclarationSubItemTemplate}" 
+            DeclarationSubTotalTemplate="{StaticResource DeclarationSubTotalTemplate}" 
+            />
+
+    </ContentPage.Resources>
+
+    
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0" Padding="0">
+
+        <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+        <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+        <Border Grid.Row="2" Margin="12" Style="{StaticResource StyleBorder}">
+
+            <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0" ItemTemplate="{StaticResource DeclarationSelector}" />
+
+        </Border>
+
+        <Button Grid.Row="3" Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClickTaxDefinition}" />
+
+    </Grid>
+
+</ContentPage>

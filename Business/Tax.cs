@@ -1,20 +1,31 @@
-﻿using System;
+﻿using Repository.Dbo;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Business
 {
+    /// <summary>
+    /// Gestion des déclarations des revenus d'impôt
+    /// </summary>
     public class Tax
     {
-        public readonly int Year;
 
+
+
+
+
+        /// <summary>
+        /// Année de déclarations
+        /// </summary>
+        public readonly int Year;
+        
         public Tax(int year)
         {
             Year = year;
         }
 
-        public string Header=> $"Déclaration des revenus {Year}";
 
-        public string SubHeader => $"Du 1er janvier {Year-1} au 31 décembre {Year-1}";
+
     }
 }

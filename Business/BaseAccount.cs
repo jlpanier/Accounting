@@ -148,6 +148,12 @@ namespace Business
         /// </summary>
         public AccountType Type => (AccountType)Item.Type;
 
+
+        /// <summary>
+        /// Operation de compte du compte
+        /// </summary>
+        public string Name => $"{Type.GetStringValue()} - {Label}";  
+
         protected BaseAccount(AccountEntity item)
         {
             Item = item;

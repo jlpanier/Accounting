@@ -201,7 +201,7 @@ namespace Main.ViewModels
             await Shell.Current.GoToAsync($"{nameof(MonthlyPeaPage)}", new Dictionary<string, object>
             {
                 ["BankAccountId"] = Item?.BankAccountId ?? 0,
-                ["Description"] = EffectiveOn,
+                ["Amount"] = EffectiveOn,
             });
         }
     }
