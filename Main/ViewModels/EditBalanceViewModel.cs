@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.ComponentModel;
 using System.Windows.Input;
 
@@ -169,27 +170,33 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            var effectiveOn = new DateTime(EffectiveOn.Year, EffectiveOn.Month, 1);
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is BalanceAccount account)
+            try
             {
-                var balance = account.GetBalance(effectiveOn);
-                if (double.TryParse(Balance.Replace('.', ','), out double amount))
+                var effectiveOn = new DateTime(EffectiveOn.Year, EffectiveOn.Month, 1);
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is BalanceAccount account)
                 {
-                    if (balance != null)
+                    var balance = account.GetBalance(effectiveOn);
+                    if (double.TryParse(Balance.Replace('.', ','), out double amount))
                     {
-                        balance.Save(effectiveOn, amount);
-                    }
-                    else
-                    {
-                        account.AddBalance(effectiveOn, amount);
-                    }
+                        if (balance != null)
+                        {
+                            balance.Save(effectiveOn, amount);
+                        }
+                        else
+                        {
+                            account.AddBalance(effectiveOn, amount);
+                        }
 
+                    }
                 }
-            }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
 
-            // TODO: sauvegarde dans ton repository
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
         /// <summary>

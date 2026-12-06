@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -131,25 +132,32 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            var effectiveOn = new DateTime(EffectiveOn.Year, EffectiveOn.Month, 1);
-            var item = SCPI.GetById(BankAccountId);
-            if (item is SCPI account)
+            try
             {
-                var balance = account.GetBalance(effectiveOn);
-                if (double.TryParse(UnitPrice.Replace(".", ","), out double unitprice) && double.TryParse(Rent.Replace(".", ","), out double rent))
+                var effectiveOn = new DateTime(EffectiveOn.Year, EffectiveOn.Month, 1);
+                var item = SCPI.GetById(BankAccountId);
+                if (item is SCPI account)
                 {
-                    if (balance != null)
+                    var balance = account.GetBalance(effectiveOn);
+                    if (double.TryParse(UnitPrice.Replace(".", ","), out double unitprice) && double.TryParse(Rent.Replace(".", ","), out double rent))
                     {
-                        balance.Save(effectiveOn, NumberOfShares, unitprice, rent);
-                    }
-                    else
-                    {
-                        account.AddBalance(effectiveOn, NumberOfShares, unitprice, rent);
+                        if (balance != null)
+                        {
+                            balance.Save(effectiveOn, NumberOfShares, unitprice, rent);
+                        }
+                        else
+                        {
+                            account.AddBalance(effectiveOn, NumberOfShares, unitprice, rent);
+                        }
                     }
                 }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
-            // TODO: sauvegarde dans ton repository
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+
         }
 
         /// <summary>

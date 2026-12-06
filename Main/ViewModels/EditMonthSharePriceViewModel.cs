@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -139,22 +140,29 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            if (Share!=null)
+            try
             {
-                if (double.TryParse(UnitPrice.Replace(".", ","), out double unitPrice))
+                if (Share != null)
                 {
-                    var price = Share.GetPriceOn(EffectiveOn);
-                    if (price != null)
+                    if (double.TryParse(UnitPrice.Replace(".", ","), out double unitPrice))
                     {
-                        price.Save(EffectiveOn, unitPrice);
-                    }
-                    else
-                    {
-                        Share.AddAmount(EffectiveOn, unitPrice);
+                        var price = Share.GetPriceOn(EffectiveOn);
+                        if (price != null)
+                        {
+                            price.Save(EffectiveOn, unitPrice);
+                        }
+                        else
+                        {
+                            Share.AddAmount(EffectiveOn, unitPrice);
+                        }
                     }
                 }
+                await Shell.Current.GoToAsync("..");
             }
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
         /// <summary>
@@ -170,16 +178,22 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnDelete()
         {
-            if (Share != null)
+            try
             {
-                var price = Share.GetPriceOn(EffectiveOn);
-                if (price != null)
+                if (Share != null)
                 {
-                    price.Delete();
+                    var price = Share.GetPriceOn(EffectiveOn);
+                    if (price != null)
+                    {
+                        price.Delete();
+                    }
                 }
+                await Shell.Current.GoToAsync("..");
             }
-
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
     }

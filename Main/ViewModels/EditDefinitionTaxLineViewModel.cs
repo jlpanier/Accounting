@@ -188,12 +188,20 @@ namespace Main.ViewModels
         /// </summary>
         public async void OnDelete()
         {
-            var line = DefinitionTaxLine.All.FirstOrDefault(_ => _.Id == _lineTaxId);
-            if (line != null)
+            try
             {
-                line.Delete();
+                var line = DefinitionTaxLine.All.FirstOrDefault(_ => _.Id == _lineTaxId);
+                if (line != null)
+                {
+                    line.Delete();
+                }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+
         }
     }
 }

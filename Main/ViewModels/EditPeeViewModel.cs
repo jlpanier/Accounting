@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -175,26 +176,33 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            var effectiveOn = new DateTime(EffectiveOn.Year, EffectiveOn.Month, 1);
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEE account)
+            try
             {
-                var balance = account.GetBalance(effectiveOn);
-                if (double.TryParse(Disponible.Replace('.', ','), out double disponible)
-                    && double.TryParse(Retirement.Replace('.', ','), out double retirement)
-                    && double.TryParse(Blocked.Replace('.', ','), out double blocked))
+                var effectiveOn = new DateTime(EffectiveOn.Year, EffectiveOn.Month, 1);
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEE account)
                 {
-                    if (balance != null)
+                    var balance = account.GetBalance(effectiveOn);
+                    if (double.TryParse(Disponible.Replace('.', ','), out double disponible)
+                        && double.TryParse(Retirement.Replace('.', ','), out double retirement)
+                        && double.TryParse(Blocked.Replace('.', ','), out double blocked))
                     {
-                        balance.Save(disponible, retirement, blocked);
-                    }
-                    else
-                    {
-                        account.AddBalance(effectiveOn, disponible, retirement, blocked);
+                        if (balance != null)
+                        {
+                            balance.Save(disponible, retirement, blocked);
+                        }
+                        else
+                        {
+                            account.AddBalance(effectiveOn, disponible, retirement, blocked);
+                        }
                     }
                 }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
         /// <summary>

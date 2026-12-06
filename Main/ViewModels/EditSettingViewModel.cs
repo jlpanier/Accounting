@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -91,17 +92,22 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            if (_setting!=null)
+            try
             {
-                _setting.Save(Key, Val, Desc);
+                if (_setting != null)
+                {
+                    _setting.Save(Key, Val, Desc);
+                }
+                else
+                {
+                    Settings.Instance.Add(Key, Val, Desc);
+                }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
-            else
+            catch (Exception ex)
             {
-                Settings.Instance.Add(Key, Val, Desc);
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
-
-            // TODO: sauvegarde dans ton repository
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
         }
 
         /// <summary>

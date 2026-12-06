@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -315,26 +316,7 @@ namespace Main.ViewModels
             }
             catch (Exception ex)
             {
-                // Préférer l'utilisation de la fenêtre courante (Windows[0].Page) plutôt que Application.Current.MainPage (obsolète).
-                var app = Application.Current;
-                var page = app?.Windows?.FirstOrDefault()?.Page as Page;
-
-                if (page != null)
-                {
-                    // Si la navigation est disponible, afficher la popup modale
-                    if (page.Navigation != null)
-                    {
-                        await page.Navigation.PushModalAsync(new SimplePopupPage(ex.Message));
-                        return;
-                    }
-
-                    // Sinon, afficher une alerte simple
-                    await page.DisplayAlertAsync("Erreur", ex.Message, "OK");
-                    return;
-                }
-
-                // Si aucune fenêtre/page disponible, consigner l'erreur (évite les déréférencements null)
-                System.Diagnostics.Debug.WriteLine(ex.Message);
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
 
