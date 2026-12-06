@@ -31,7 +31,10 @@
                 <VerticalStackLayout>
                     <Label Text="Organisme" Style="{StaticResource LabelItem}" />
                     <Grid ColumnDefinitions="*,40">
-                        <Label Text="{Binding Organism}" Style="{StaticResource LabelItem}" />
+                        <Picker 
+                            ItemsSource="{Binding Organisms}"
+                            SelectedItem="{Binding SelectedOrganism, Mode=TwoWay}"
+                            />
                         <Button Grid.Column="1" Style="{StaticResource ButtonSelection}" Command="{Binding ClickOrganism}"/>
                     </Grid>
                 </VerticalStackLayout>

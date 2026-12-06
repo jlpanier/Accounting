@@ -203,7 +203,7 @@ namespace Main.ViewModels
         /// <summary>
         /// Ligne de la tax concernée
         /// </summary>
-        private TaxDeclaration Item;
+        private TaxDeclaration? Item;
 
         /// <summary>
         /// Initialisation / Chargement

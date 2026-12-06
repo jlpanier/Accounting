@@ -1,5 +1,6 @@
 ﻿using Business;
 using FFImageLoading.Helpers;
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 using static Business.BaseAccount;
 
@@ -87,6 +88,37 @@ namespace Main.ViewModels
         private string _accountNo = "";
 
         /// <summary>
+        /// Ensembles des organismes
+        /// </summary>
+        public ObservableCollection<Organism> Organisms
+        {
+            get => _organisms;
+            set
+            {
+                _organisms = value;
+                NotifyPropertyChanged(nameof(Organisms));
+            }
+        }
+        private ObservableCollection<Organism> _organisms = new ObservableCollection<Organism>();
+
+        /// <summary>
+        /// Organisme sélectionné pour ce compte
+        /// </summary>
+        public Organism? SelectedOrganism
+        {
+            get => _selectedOrganism;
+            set
+            {
+                if (_selectedOrganism != value)
+                {
+                    _selectedOrganism = value;
+                    NotifyPropertyChanged(nameof(SelectedOrganism));
+                }
+            }
+        }
+        private Organism? _selectedOrganism;
+
+        /// <summary>
         /// Companie
         /// </summary>
         public string Organism
@@ -151,10 +183,12 @@ namespace Main.ViewModels
         /// </summary>
         public void Init(int bankAccountId)
         {
+            Organisms =new ObservableCollection<Organism>(Business.Organism.All);
             BankAccountId = bankAccountId;
             var account = BankAccount.GetById(BankAccountId);
             if (account is IBaseAccounts item)
             {
+                SelectedOrganism = Organisms.FirstOrDefault(_ => _.Id == item.OrganismId);
                 Label = item.Label;
                 AccountNo = item.AccountNo;
                 StartDate = item.StartOn;
@@ -217,11 +251,11 @@ namespace Main.ViewModels
                 var account = BankAccount.GetById(BankAccountId);
                 if (account is IBaseAccounts item)
                 {
-                    item.Save(AccountNo, Label, StartDate, EndDate, SelectedAccountType);
+                    item.Save(AccountNo, Label, SelectedOrganism?.Id ?? 0, StartDate, EndDate, SelectedAccountType);
                 }
                 else
                 {
-                    BankAccount.Create(AccountNo, Label, StartDate, EndDate, SelectedAccountType);
+                    BankAccount.Create(AccountNo, Label, SelectedOrganism?.Id ?? 0, StartDate, EndDate, SelectedAccountType);
                 }
                 await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }

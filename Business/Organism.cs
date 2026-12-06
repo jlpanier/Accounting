@@ -9,6 +9,11 @@ namespace Business
     public class Organism
     {
         /// <summary>
+        /// 
+        /// </summary>
+        public override string ToString() => $"{Name} - {Address} {City}, {Country}";
+
+        /// <summary>
         /// Liste de tous les organismes de gestion de comptes
         /// </summary>
         public static List<Organism> All
@@ -34,6 +39,8 @@ namespace Business
         /// </summary>
         public static Organism Create(string name, string address, string city, string country)
         {
+            IsValid(name, address, city, country);
+
             var item = Select(name);
             if (item == null)
             {
@@ -61,6 +68,32 @@ namespace Business
             return item;
         }
 
+        /// <summary>
+        /// Génére une exception si les données sont invalides
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="address"></param>
+        /// <param name="city"></param>
+        /// <param name="country"></param>
+        private static void IsValid(string name, string address, string city, string country)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Nom est requis", nameof(name));
+            }
+            if (string.IsNullOrWhiteSpace(address))
+            {
+                throw new ArgumentException("Adresse est requise", nameof(address));
+            }
+            if (string.IsNullOrWhiteSpace(city))
+            {
+                throw new ArgumentException("Ville est requise", nameof(city));
+            }
+            if (string.IsNullOrWhiteSpace(country))
+            {
+                throw new ArgumentException("Pays est requis", nameof(country));
+            }
+        }
         /// <summary>
         /// Sélection d'un organisme de gestion de comptes
         /// </summary>
@@ -109,6 +142,8 @@ namespace Business
         /// </summary>
         public void Save(string name, string address, string city, string country)
         {
+            IsValid(name, address, city, country);
+
             Item.Name = name;
             Item.Address = address;
             Item.City = city;

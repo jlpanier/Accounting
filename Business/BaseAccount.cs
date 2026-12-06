@@ -93,7 +93,7 @@ namespace Business
         /// <summary>
         /// Création d'un compte bancaire
         /// </summary>
-        public static BaseAccount Create(string accountNo, string label, DateTime dtStart, DateTime dtEnd, AccountType accountType)
+        public static BaseAccount Create(string accountNo, string label, int organismId, DateTime dtStart, DateTime dtEnd, AccountType accountType)
         {
             var item = new AccountEntity
             {
@@ -101,6 +101,7 @@ namespace Business
                 Label = label,
                 StartOn = dtStart,
                 EndOn = dtEnd,
+                OrganismId=organismId,
                 DateMaj = DateTime.Now,
                 Type = (int)accountType
             };
@@ -127,6 +128,11 @@ namespace Business
         /// Référence du compte bancaire
         /// </summary>
         public int BankAccountId => Item.Id;
+
+        /// <summary>
+        /// Référence de l'organisme financié
+        /// </summary>
+        public int OrganismId => Item.OrganismId;
 
         /// <summary>
         /// No du compte bancaire
@@ -167,14 +173,15 @@ namespace Business
                 DateMaj=DateTime.Now,
                 EndOn=DateTime.Now.AddYears(100),
                 Label="None",
-                StartOn=DateTime.Now,
+                OrganismId = 0,
+                StartOn =DateTime.Now,
             };
         }
 
         /// <summary>
         /// Sauvegarde du compte bancaire
         /// </summary>
-        public void Save(string accountNo, string label, DateTime dtStart, DateTime dtEnd, AccountType accountType)
+        public void Save(string accountNo, string label, int organismId, DateTime dtStart, DateTime dtEnd, AccountType accountType)
         {
             if (string.IsNullOrEmpty(label))
             {
@@ -189,6 +196,7 @@ namespace Business
                 throw new ArgumentException("Date is required", nameof(dtStart));
             }
 
+            Item.OrganismId = organismId;
             Item.AccountNo = accountNo;
             Item.DateMaj = DateTime.Now;
             Item.Label = label;

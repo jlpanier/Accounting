@@ -11,9 +11,9 @@ namespace Business
         /// <summary>
         /// Création d'un compte bancaire
         /// </summary>
-        public static SCPI Create(string label, string accountNo, DateTime dtStart, DateTime dtEnd)
+        public static SCPI Create(string label, string accountNo, int organismId, DateTime dtStart, DateTime dtEnd)
         {
-            var baseaccount = Create(label, accountNo, dtStart, dtEnd, AccountType.SCPI);
+            var baseaccount = BaseAccount.Create(label, accountNo, organismId, dtStart, dtEnd, AccountType.SCPI);
             return new SCPI(baseaccount.Item);
         }
 

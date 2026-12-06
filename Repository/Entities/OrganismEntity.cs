@@ -84,7 +84,7 @@ namespace Repository.Entities
                 }
             }
         }
-        private string _city;
+        private string _city = "";
 
         [Column("Country")]
         public string Country
@@ -99,7 +99,7 @@ namespace Repository.Entities
                 }
             }
         }
-        private string _country;
+        private string _country="";
 
         [Column("DateMaj")]
         public DateTime DateMaj
