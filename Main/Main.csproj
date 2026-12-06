@@ -126,6 +126,9 @@
 	  <Compile Update="Pages\EditDefinitionTaxLinePage.xaml.cs">
 	    <DependentUpon>EditDefinitionTaxLinePage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Pages\ListOrganismPage.xaml.cs">
+	    <DependentUpon>ListOrganismPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Pages\TaxPage.xaml.cs">
 	    <DependentUpon>TaxPage.xaml</DependentUpon>
 	  </Compile>
@@ -151,6 +154,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditMonthSharePricePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\EditOrganismPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditPeePage.xaml">
@@ -193,6 +199,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\HistoricScpiPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\ListOrganismPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\MonthlyPeaPage.xaml">

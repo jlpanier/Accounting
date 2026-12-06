@@ -89,6 +89,7 @@ namespace Repository.Dbo
             CreateTable<SettingsEntity>();
             CreateTable<TaxLineDefinitionEntity>();
             CreateTable<DeclarationEntity>();
+            CreateTable<OrganismEntity>();
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 using static Business.BaseAccount;
 
@@ -13,6 +14,11 @@ namespace Main.ViewModels
         /// Appel pour sélection du type de compte
         /// </summary>
         public ICommand TypeAccountCommand => new Command(OnTypeAccount);
+
+        /// <summary>
+        /// Appel pour sélection du type de compte
+        /// </summary>
+        public ICommand ClickOrganism => new Command(OnOrganism);
 
         /// <summary>
         /// Sauvegarde des données
@@ -179,26 +185,25 @@ namespace Main.ViewModels
             }
             catch (Exception ex)
             {
-                // Préférer l'utilisation de la fenêtre courante (Windows[0].Page) plutôt que Application.Current.MainPage (obsolète).
-                var app = Application.Current;
-                var page = app?.Windows?.FirstOrDefault()?.Page as Page;
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
 
-                if (page != null)
+        /// <summary>
+        /// Sauvegarde des données
+        /// </summary>
+        public async void OnOrganism()
+        {
+            try
+            {
+                await Shell.Current.GoToAsync(nameof(ListOrganismPage), new Dictionary<string, object>
                 {
-                    // Si la navigation est disponible, afficher la popup modale
-                    if (page.Navigation != null)
-                    {
-                        await page.Navigation.PushModalAsync(new SimplePopupPage(ex.Message));
-                        return;
-                    }
-
-                    // Sinon, afficher une alerte simple
-                    await page.DisplayAlertAsync("Erreur", ex.Message, "OK");
-                    return;
-                }
-
-                // Si aucune fenêtre/page disponible, consigner l'erreur (évite les déréférencements null)
-                System.Diagnostics.Debug.WriteLine(ex.Message);
+                    { "bankAccountId", BankAccountId }
+                });
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
 
@@ -222,26 +227,7 @@ namespace Main.ViewModels
             }
             catch (Exception ex)
             {
-                // Préférer l'utilisation de la fenêtre courante (Windows[0].Page) plutôt que Application.Current.MainPage (obsolète).
-                var app = Application.Current;
-                var page = app?.Windows?.FirstOrDefault()?.Page as Page;
-
-                if (page != null)
-                {
-                    // Si la navigation est disponible, afficher la popup modale
-                    if (page.Navigation != null)
-                    {
-                        await page.Navigation.PushModalAsync(new SimplePopupPage(ex.Message));
-                        return;
-                    }
-
-                    // Sinon, afficher une alerte simple
-                    await page.DisplayAlertAsync("Erreur", ex.Message, "OK");
-                    return;
-                }
-
-                // Si aucune fenêtre/page disponible, consigner l'erreur (évite les déréférencements null)
-                System.Diagnostics.Debug.WriteLine(ex.Message);
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
 
@@ -258,12 +244,19 @@ namespace Main.ViewModels
         /// </summary>
         public async void OnDelete()
         {
-            var account = BankAccount.GetById(BankAccountId);
-            if (account is IBaseAccounts item)
+            try
             {
-                item.Delete();
+                var account = BankAccount.GetById(BankAccountId);
+                if (account is IBaseAccounts item)
+                {
+                    item.Delete();
+                }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
     }
 }

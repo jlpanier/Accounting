@@ -31,7 +31,7 @@
                 <VerticalStackLayout>
                     <Label Text="Organisme" Style="{StaticResource LabelItem}" />
                     <Grid ColumnDefinitions="*,40">
-                        <Entry Grid.Column="0" Text="{Binding Organism}" Style="{StaticResource EntryEdit}" />
+                        <Label Text="{Binding Organism}" Style="{StaticResource LabelItem}" />
                         <Button Grid.Column="1" Style="{StaticResource ButtonSelection}" Command="{Binding ClickOrganism}"/>
                     </Grid>
                 </VerticalStackLayout>

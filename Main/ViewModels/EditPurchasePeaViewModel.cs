@@ -1,6 +1,7 @@
 ﻿using Business;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using FFImageLoading.Helpers;
 
 namespace Main.ViewModels
 {

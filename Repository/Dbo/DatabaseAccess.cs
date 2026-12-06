@@ -198,5 +198,16 @@ namespace Repository.Dbo
                 return Db.Query<DeclarationEntity>("SELECT * FROM DECLARATIONS");
             }
         }
+
+        /// <summary>
+        /// Lignes des organismes financiers
+        /// </summary>
+        public IEnumerable<OrganismEntity> GetOrganisms()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<OrganismEntity>("SELECT * FROM ORGANISMS");
+            }
+        }
     }
 }
