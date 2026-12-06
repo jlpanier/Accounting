@@ -20,6 +20,11 @@ namespace Main.ViewModels
         public ICommand ClickEdit => new Command<Organism>(OnEdit);
 
         /// <summary>
+        /// Annuler 
+        /// </summary>
+        public ICommand ClickCancel => new Command<Organism>(OnCancel);
+
+        /// <summary>
         /// Titre de la page
         /// </summary>
         public string Header => "Liste des organismes de gestion de comptes";
@@ -68,6 +73,14 @@ namespace Main.ViewModels
             {
                 [App.Key] = item.Id,
             });
+        }
+
+        /// <summary>
+        /// Annuler l'édition   
+        /// </summary>
+        public async void OnCancel(Organism item)
+        {
+            await Shell.Current.GoToAsync("..");
         }
     }
 }

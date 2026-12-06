@@ -37,7 +37,16 @@
 
         </Border>
 
-        <Button Grid.Row="3" Style="{StaticResource FloatingButtonPlus}" HorizontalOptions="End" Margin="0,0,12,12" Command="{Binding ClickAdd}" />
+        <Grid Grid.Row="3" HorizontalOptions="Center" Margin="12">
+            <Border Style="{StaticResource StyleBorderValidation}">
+                <HorizontalStackLayout Margin="12,0,12,0" Spacing="24">
+
+                    <Button Style="{StaticResource ButtonAnnuler}" Command="{Binding ClickCancel}" />
+                    <Button Style="{StaticResource FloatingButtonPlus}" Command="{Binding ClickAdd}" />
+
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
 
     </Grid>
 
