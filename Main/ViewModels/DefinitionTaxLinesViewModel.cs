@@ -18,7 +18,7 @@ namespace Main.ViewModels
         /// <summary>
         /// Clic sur une des lignes de déclaration
         /// </summary>
-        public ICommand ClickLine => new Command<DefinitionTaxLine>(OnEdit);
+        public ICommand ClickLine => new Command<TaxDefinition>(OnEdit);
 
         /// <summary>
         /// Clic sur une des lignes de déclaration
@@ -38,7 +38,7 @@ namespace Main.ViewModels
         /// <summary>   
         /// Lignes de déclarations des revenus
         /// </summary>
-        public ObservableCollection<DefinitionTaxLine> Lines 
+        public ObservableCollection<TaxDefinition> Lines 
         { 
             get => _lines; 
             private set
@@ -47,14 +47,14 @@ namespace Main.ViewModels
                 NotifyPropertyChanged(nameof(Lines));
             }
         }
-        private ObservableCollection<DefinitionTaxLine> _lines = new ObservableCollection<DefinitionTaxLine>();
+        private ObservableCollection<TaxDefinition> _lines = new ObservableCollection<TaxDefinition>();
 
         /// <summary>   
         /// Constructeur
         /// </summary>
         public DefinitionTaxLinesViewModel()
         {
-            Lines = new ObservableCollection<DefinitionTaxLine>(Business.DefinitionTaxLine.All);
+            Lines = new ObservableCollection<TaxDefinition>(Business.TaxDefinition.All);
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Main.ViewModels
         {
             try
             {
-                Lines = new ObservableCollection<DefinitionTaxLine>(Business.DefinitionTaxLine.All.OrderBy(x => x.Declaration).ThenBy(x => x.Reference));
+                Lines = new ObservableCollection<TaxDefinition>(Business.TaxDefinition.All.OrderBy(x => x.Declaration).ThenBy(x => x.Reference));
             }
             catch (Exception ex)
             {
@@ -90,7 +90,7 @@ namespace Main.ViewModels
         /// <summary>
         /// Edition d'une ligne de la déclaration des revenus d'impôt
         /// </summary>
-        private async void OnEdit(DefinitionTaxLine item)
+        private async void OnEdit(TaxDefinition item)
         {
             try
             {
@@ -112,7 +112,7 @@ namespace Main.ViewModels
         {
             try
             {
-                DefinitionTaxLine.Reinitialisation();
+                TaxDefinition.Reinitialisation();
                 await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync( "Les lignes ont été réinitialisées");
             }
             catch (Exception ex)

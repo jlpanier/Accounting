@@ -1,0 +1,6 @@
+﻿Définition des lignes de la déclaration fiscale.
+public class TaxDefinition
+
+Gestion des déclarations des revenus d'impôt
+public class Tax
+	\_ List<TaxDeclaration> Declarations - Liste des déclarations: feuilles fiscales 2044, 2042, 2047, 2042C

@@ -4,7 +4,7 @@ using static Business.BaseAccount;
 
 namespace Main.ViewModels
 {
-    public class DeclarationHeaderItemLineViewModel : BaseViewModel, IDeclarationViewModel
+    public class DeclarationHeaderItemViewModel : BaseViewModel, IDeclarationViewModel
     {
         public string Reference => Item.Reference;
 
@@ -12,10 +12,10 @@ namespace Main.ViewModels
 
         public int Ordre { get; private set; }
 
-        private readonly DefinitionTaxLine Item;
+        private readonly TaxDefinition Item;
 
 
-        public DeclarationHeaderItemLineViewModel(DefinitionTaxLine item, int ordre)
+        public DeclarationHeaderItemViewModel(TaxDefinition item, int ordre)
         {
             Item = item;
             Ordre = ordre;

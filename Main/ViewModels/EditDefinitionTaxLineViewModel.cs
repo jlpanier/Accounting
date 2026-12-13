@@ -133,7 +133,7 @@ namespace Main.ViewModels
         public void Init(int linetaxid)
         {
             _lineTaxId = linetaxid;
-            var line = DefinitionTaxLine.All.FirstOrDefault(_=>_.Id == _lineTaxId);
+            var line = TaxDefinition.All.FirstOrDefault(_=>_.Id == _lineTaxId);
             if (line !=null)
             {
                 Declaration = line.Declaration;
@@ -141,13 +141,6 @@ namespace Main.ViewModels
                 Description = line.Description;
                 Support = line.Support;
                 
-                foreach(var accounttype in AccountTypes)
-                {
-                    if (line.AccountTypes.Any(_ => _.GetCodeValue() == accounttype.Code))
-                    {
-                        accounttype.IsSelected = true;
-                    }
-                }
             }
         }
 
@@ -158,15 +151,16 @@ namespace Main.ViewModels
         {
             try
             {
-                var line = DefinitionTaxLine.All.FirstOrDefault(_ => _.Id == _lineTaxId);
-                if (line != null)
-                {
-                    line.Save(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_ => _.Type));
-                }
-                else
-                {
-                    DefinitionTaxLine.Create(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_=>_.Type));
-                }
+                throw new Exception("Todo: Sauvegarde des lignes de déclaration des revenus");
+                //var line = TaxDefinition.All.FirstOrDefault(_ => _.Id == _lineTaxId);
+                //if (line != null)
+                //{
+                //    line.Save(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_ => _.Type));
+                //}
+                //else
+                //{
+                //    TaxDefinition.Create(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_=>_.Type));
+                //}
                 await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
             catch (Exception ex)
@@ -190,7 +184,7 @@ namespace Main.ViewModels
         {
             try
             {
-                var line = DefinitionTaxLine.All.FirstOrDefault(_ => _.Id == _lineTaxId);
+                var line = TaxDefinition.All.FirstOrDefault(_ => _.Id == _lineTaxId);
                 if (line != null)
                 {
                     line.Delete();

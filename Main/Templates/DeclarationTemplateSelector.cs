@@ -15,12 +15,12 @@ namespace Main.Templates
         /// <summary>
         /// Line de la déclaration des revenus
         /// </summary>
-        public required DataTemplate DeclarationHeaderItemTemplate { get; set; }
+        public required DataTemplate DeclarationHeaderTemplate { get; set; }
 
         /// <summary>
-        /// Line de la déclaration des revenus
+        /// Ligne de la déclaration des revenus en lecture seule
         /// </summary>
-        public required DataTemplate DeclarationItemTemplate { get; set; }
+        public required DataTemplate DeclarationReadOnlyTemplate { get; set; }
 
         /// <summary>
         /// Line de la déclaration des revenus
@@ -36,12 +36,11 @@ namespace Main.Templates
         {
             return item switch
             {
-                DeclarationLineViewModel => DeclarationTemplate,
-                DeclarationHeaderItemLineViewModel => DeclarationHeaderItemTemplate,
-                DeclarationItemLineViewModel => DeclarationItemTemplate,
-                DeclarationSubItemLineViewModel => DeclarationSubItemTemplate,
+                DeclarationHeaderViewModel => DeclarationTemplate,
+                DeclarationReadOnlyViewModel => DeclarationReadOnlyTemplate,
+                DeclarationOrganismLineViewModel => DeclarationSubItemTemplate,
                 DeclarationSubTotalLineViewModel => DeclarationSubTotalTemplate,
-                _ => DeclarationItemTemplate
+                _ => DeclarationReadOnlyTemplate
             };
         }
     }

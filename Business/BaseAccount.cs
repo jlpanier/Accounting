@@ -43,7 +43,7 @@ namespace Business
         #region Propriétés
 
         /// <summary>
-        /// Liste de tous les comptes bancaires et ajout d'un bilan
+        /// Liste de tous les comptes bancaires 
         /// </summary>
         public static List<IBaseAccounts> Accounts
         {

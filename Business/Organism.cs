@@ -125,6 +125,11 @@ namespace Business
         public string Country => Item.Country;
 
         /// <summary>
+        /// Adresse complète
+        /// </summary>
+        public string FullAddress => $"{Item.Address} {Item.City}";
+
+        /// <summary>
         /// Entité de l'organisme de gestion de comptes
         /// </summary>
         private readonly OrganismEntity Item;

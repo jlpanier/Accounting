@@ -1,5 +1,6 @@
 ﻿using Business;
 using FFImageLoading.Helpers;
+using System.Diagnostics;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -203,29 +204,28 @@ namespace Main.ViewModels
         /// <summary>
         /// Ligne de la tax concernée
         /// </summary>
-        private TaxDeclaration? Item;
+        private TaxItem? Item;
 
         /// <summary>
         /// Initialisation / Chargement
         /// </summary>
         public void Init(int id)
         {
-            Item = TaxDeclaration.All.First(_ => _.Id == id);
+            Item = TaxItem.All.First(_ => _.Id == id);
             System.Diagnostics.Debug.Assert(Item != null);
             Year = Item.Year;
             Declaration = Item.Declaration;
             Reference = Item.Reference;
-            var definition = DefinitionTaxLine.All.FirstOrDefault(_=>_.Reference==Reference && _.Declaration==Declaration);
+            var definition = TaxDefinition.All.FirstOrDefault(_=>_.Reference==Reference && _.Declaration==Declaration);
             Desc = definition == null ? string.Empty : definition.Description;
             Support = definition == null ? string.Empty : definition.Support;
             Note = Item.Note;
+            Amount = Item.Amount.ToString();
 
             var bankAccount = BankAccount.Accounts.FirstOrDefault(_ => _.BankAccountId == Item.BankAccountId && _.BankAccountId>0);
             if(bankAccount!=null)
             {
                 Account = bankAccount.Name;
-                Amount = Item.Amount.ToString();
-
             }
             IsVisibleAccount = !string.IsNullOrWhiteSpace(Account);
             IsVisibleSupport= !string.IsNullOrWhiteSpace(Support);
@@ -244,15 +244,8 @@ namespace Main.ViewModels
                     throw new Exception("Le montant saisi n'est pas valide");
                 }
 
-                if (Item == null)
-                {
-                    // dead code
-                    TaxDeclaration.Create(Year, Declaration, Reference, Note, 0, amount);
-                }
-                else
-                {
-                    Item.Save(Note, amount);
-                }
+                Debug.Assert(Item != null);
+                Item.Save(Note, amount);
 
                 await Shell.Current.GoToAsync("..");
             }

@@ -2,7 +2,6 @@
 using FFImageLoading.Helpers;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using static Business.BaseAccount;
 
 namespace Main.ViewModels
 {
@@ -48,19 +47,9 @@ namespace Main.ViewModels
         /// <summary>
         /// Constructeur
         /// </summary>
-        public TaxViewModel(Tax tax)
-        {
-            Tax = tax;
-            Init();
-        }
-
-        /// <summary>
-        /// Constructeur
-        /// </summary>
         public TaxViewModel()
         {
             Tax = new Tax(DateTime.Now.Year);
-            Init();
         }
 
         /// <summary>
@@ -68,74 +57,55 @@ namespace Main.ViewModels
         /// </summary>
         public void Init()
         {
+            Tax.Load();
+            Declarations = new ObservableCollection<IDeclarationViewModel>(From(Tax.Declarations));
+        }
+
+        private static List<IDeclarationViewModel> From(List<TaxDeclaration> declarations)
+        {
             int ordre = 0;
-            var items = new List<IDeclarationViewModel>();
-            var declarations = DefinitionTaxLine.All.Select(_ => _.Declaration).Distinct().OrderBy(_ => _);
+            var result = new List<IDeclarationViewModel>();
             foreach (var declaration in declarations)
             {
-                if (!string.IsNullOrWhiteSpace(declaration))
+                //
+                // Viewmodel de la feuille de déclaration: 2042 / 2044 / 2047
+                //
+                result.Add(new DeclarationHeaderViewModel(declaration.Declaration, ordre++));
+
+                //
+                // Viewmodel pour chaque item de la feuille de déclaration: 2042 / 2044 / 2047
+                //
+                foreach (var taxitem in declaration.Items.OrderBy(_=>_.Reference).ThenBy(_ => _.OrganismId).ThenBy(_ => _.BankAccountId))
                 {
-                    items.Add(new DeclarationLineViewModel(declaration, ordre++));
-                    var lines = DefinitionTaxLine.All.Where(_ => _.Declaration == declaration).OrderBy(_=>_.Reference);
-                    foreach (var line in lines)
+                    switch (taxitem.Type)
                     {
-                        switch (line.Reference)
-                        {
-                            case "4BA":
-                                var item4BA = TaxDeclaration.SelectOrCreate(Tax.Year, line.Declaration, line.Reference, 0);
-
-                                var amount4BA = TaxDeclaration.All.Where(_ => _.Year == Tax.Year && _.Declaration == "2044" && _.Reference == "114").Select(_=>_.Amount).Sum();
-
-                                item4BA.Save(" total de la ligne 114 de l’annexe n°2044", amount4BA);
-                                items.Add(new DeclarationItemLineViewModel(item4BA, ordre++));
-                                break;
-                            default:
-                                if (line.AccountTypes.Any())
-                                {
-                                    items.Add(new DeclarationHeaderItemLineViewModel(line, ordre++));
-
-                                    double amount = 0.0;
-                                    foreach (var accountType in line.AccountTypes)
-                                    {
-                                        switch (accountType)
-                                        {
-                                            case AccountType.Saving:
-                                                break;
-                                            case AccountType.PEA:
-                                                break;
-                                            case AccountType.PEE:
-                                                break;
-                                            case AccountType.AssuranceVie:
-                                                break;
-                                            case AccountType.SCPI:
-                                                var accounts = BankAccount.Accounts.Where(_ => _.Type == AccountType.SCPI);
-                                                foreach (var account in accounts)
-                                                {
-                                                    var taxitem = TaxDeclaration.SelectOrCreate(Tax.Year, line.Declaration, line.Reference, account.BankAccountId);
-                                                    items.Add(new DeclarationSubItemLineViewModel(taxitem, ordre++));
-                                                    amount += taxitem.Amount;
-                                                }
-                                                break;
-                                            case AccountType.Appartment:
-                                                break;
-                                            case AccountType.Overview:
-                                            case AccountType.Cheque:
-                                                break;
-                                        }
-                                    }
-                                    items.Add(new DeclarationSubTotalLineViewModel(amount, ordre++));
-                                }
-                                else
-                                {
-                                    var taxitem = TaxDeclaration.SelectOrCreate(Tax.Year, line.Declaration, line.Reference, 0);
-                                    items.Add(new DeclarationItemLineViewModel(taxitem, ordre++));
-                                }
-                                break;
-                        }
+                        case TaxDefinition.LineType.Default:
+                            result.Add(new DeclarationReadOnlyViewModel(taxitem, ordre++));
+                            break;
+                        case TaxDefinition.LineType.Organism:
+                            if (taxitem.BankAccountId == 0 && taxitem.OrganismId == 0)
+                            {
+                                result.Add(new DeclarationReadOnlyViewModel(taxitem, ordre++));
+                            }
+                            else
+                            {
+                                result.Add(new DeclarationOrganismLineViewModel(taxitem, ordre++));
+                            }
+                            break;
+                        case TaxDefinition.LineType.Country:
+                            if (taxitem.BankAccountId == 0 && taxitem.OrganismId == 0)
+                            {
+                                result.Add(new DeclarationReadOnlyViewModel(taxitem, ordre++));
+                            }
+                            else
+                            {
+                                result.Add(new DeclarationOrganismLineViewModel(taxitem, ordre++));
+                            }
+                            break;
                     }
                 }
             }
-            Declarations = new ObservableCollection<IDeclarationViewModel>(items.OrderBy(_ => _.Ordre));
+            return result;
         }
 
         /// <summary>

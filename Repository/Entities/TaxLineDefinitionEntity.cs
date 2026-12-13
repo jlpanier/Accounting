@@ -103,20 +103,35 @@ namespace Repository.Entities
         }
         private string _support = "";
 
-        [Column("AccountType")]
-        public string AccountType
+        [Column("LineType")]
+        public int LineType
         {
-            get { return _accountType; }
+            get { return _lineType; }
             set
             {
-                if (_accountType != value)
+                if (_lineType != value)
                 {
-                    _accountType = value;
-                    NotifyPropertyChanged(nameof(AccountType));
+                    _lineType = value;
+                    NotifyPropertyChanged(nameof(LineType));
                 }
             }
         }
-        private string _accountType = "";
+        private int _lineType = -1;
+
+        [Column("ReadOnly")]
+        public bool ReadOnly
+        {
+            get { return _readOnly; }
+            set
+            {
+                if (_readOnly != value)
+                {
+                    _readOnly = value;
+                    NotifyPropertyChanged(nameof(ReadOnly));
+                }
+            }
+        }
+        private bool _readOnly = true;
 
         [Column("LineOrder")]
         public int Order

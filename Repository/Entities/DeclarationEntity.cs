@@ -102,6 +102,36 @@ namespace Repository.Entities
         }
         private string _note = "";
 
+        [Column("Country")]
+        public string CodeCountry
+        {
+            get { return _codeCountry; }
+            set
+            {
+                if (_codeCountry  != value)
+                {
+                    _codeCountry = value;
+                    NotifyPropertyChanged(nameof(CodeCountry));
+                }
+            }
+        }
+        private string _codeCountry = "";
+
+        [Column("OrganismId")]
+        public int OrganismId
+        {
+            get { return _organismId; }
+            set
+            {
+                if (_organismId != value)
+                {
+                    _organismId = value;
+                    NotifyPropertyChanged(nameof(OrganismId));
+                }
+            }
+        }
+        private int _organismId;
+
         [Column("BankAccountId")]
         public int BankAccountId
         {

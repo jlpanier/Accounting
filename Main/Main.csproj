@@ -132,11 +132,14 @@
 	  <Compile Update="Pages\TaxPage.xaml.cs">
 	    <DependentUpon>TaxPage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Templates\DeclarationReadOnlyTemplate.xaml.cs">
+	    <DependentUpon>DeclarationReadOnlyTemplate.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Templates\DeclarationSubTotalTemplate.xaml.cs">
 	    <DependentUpon>DeclarationSubTotalTemplate.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Templates\DeclarationHeaderItemTemplate.xaml.cs">
-	    <DependentUpon>DeclarationHeaderItemTemplate.xaml</DependentUpon>
+	  <Compile Update="Templates\DeclarationHeaderTemplate.xaml.cs">
+	    <DependentUpon>DeclarationHeaderTemplate.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="Templates\PeeTemplate.xaml.cs">
 	    <DependentUpon>PeeTemplate.xaml</DependentUpon>
@@ -225,10 +228,10 @@
 	  <MauiXaml Update="Templates\DeclarationSubTotalTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Templates\DeclarationHeaderItemTemplate.xaml">
+	  <MauiXaml Update="Templates\DeclarationHeaderTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Templates\DeclarationItemTemplate.xaml">
+	  <MauiXaml Update="Templates\DeclarationReadOnlyTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Templates\DeclarationLineTemplate.xaml">
