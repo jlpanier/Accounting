@@ -39,7 +39,6 @@ namespace Main.Templates
                 DeclarationHeaderViewModel => DeclarationTemplate,
                 DeclarationReadOnlyViewModel => DeclarationReadOnlyTemplate,
                 DeclarationOrganismLineViewModel => DeclarationSubItemTemplate,
-                DeclarationSubTotalLineViewModel => DeclarationSubTotalTemplate,
                 _ => DeclarationReadOnlyTemplate
             };
         }

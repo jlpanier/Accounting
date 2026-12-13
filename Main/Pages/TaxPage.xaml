@@ -31,10 +31,6 @@
             <templates:DeclarationSubItemTemplate />
         </DataTemplate>
 
-        <DataTemplate x:Key="DeclarationSubTotalTemplate">
-            <templates:DeclarationSubTotalTemplate />
-        </DataTemplate>
-
         <DataTemplate x:Key="DeclarationReadOnlyTemplate">
             <templates:DeclarationReadOnlyTemplate />
         </DataTemplate>
@@ -49,7 +45,6 @@
             DeclarationHeaderTemplate="{StaticResource DeclarationHeaderTemplate}" 
             DeclarationReadOnlyTemplate="{StaticResource DeclarationReadOnlyTemplate}" 
             DeclarationSubItemTemplate="{StaticResource DeclarationSubItemTemplate}" 
-            DeclarationSubTotalTemplate="{StaticResource DeclarationSubTotalTemplate}" 
             />
 
     </ContentPage.Resources>

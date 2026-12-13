@@ -135,9 +135,6 @@
 	  <Compile Update="Templates\DeclarationReadOnlyTemplate.xaml.cs">
 	    <DependentUpon>DeclarationReadOnlyTemplate.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Templates\DeclarationSubTotalTemplate.xaml.cs">
-	    <DependentUpon>DeclarationSubTotalTemplate.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="Templates\DeclarationHeaderTemplate.xaml.cs">
 	    <DependentUpon>DeclarationHeaderTemplate.xaml</DependentUpon>
 	  </Compile>
@@ -223,9 +220,6 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\DefinitionTaxLinesPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Templates\DeclarationSubTotalTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Templates\DeclarationHeaderTemplate.xaml">
