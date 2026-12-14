@@ -22,7 +22,7 @@
             <templates:DeclarationHeaderTemplate />
         </DataTemplate>
 
-
+        
         <DataTemplate x:Key="DeclarationTemplate">
             <templates:DeclarationTemplate />
         </DataTemplate>
