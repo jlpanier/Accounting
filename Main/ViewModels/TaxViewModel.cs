@@ -80,12 +80,12 @@ namespace Main.ViewModels
                     switch (taxitem.Type)
                     {
                         case TaxDefinition.LineType.Default:
-                            result.Add(new DeclarationReadOnlyViewModel(taxitem, ordre++));
+                            result.Add(new DeclarationItemViewModel(taxitem, ordre++));
                             break;
                         case TaxDefinition.LineType.Organism:
                             if (taxitem.BankAccountId == 0 && taxitem.OrganismId == 0)
                             {
-                                result.Add(new DeclarationReadOnlyViewModel(taxitem, ordre++));
+                                result.Add(new DeclarationItemViewModel(taxitem, ordre++));
                             }
                             else
                             {
@@ -95,7 +95,7 @@ namespace Main.ViewModels
                         case TaxDefinition.LineType.Country:
                             if (taxitem.BankAccountId == 0 && taxitem.OrganismId == 0)
                             {
-                                result.Add(new DeclarationReadOnlyViewModel(taxitem, ordre++));
+                                result.Add(new DeclarationItemViewModel(taxitem, ordre++));
                             }
                             else
                             {

@@ -27,7 +27,7 @@ namespace Main.Templates
             return item switch
             {
                 DeclarationHeaderViewModel => DeclarationHeaderTemplate,
-                DeclarationReadOnlyViewModel => DeclarationItemTemplate,
+                DeclarationItemViewModel => DeclarationItemTemplate,
                 DeclarationOrganismLineViewModel => DeclarationSubItemTemplate,
                 _ => DeclarationItemTemplate
             };

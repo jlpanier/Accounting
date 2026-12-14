@@ -5,18 +5,30 @@
              x:Class="Main.Templates.DeclarationItemTemplate">
 
     <Grid ColumnDefinitions="80,*,Auto">
-
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer 
+                    Command="{Binding ClickEditAmount}"
+                    CommandParameter="{Binding}" />
+        </Grid.GestureRecognizers>
         <Label 
             Grid.Column="0"
             Text="{Binding Reference}"
             VerticalOptions="Center" 
             HorizontalOptions="Center"
             Padding="12"/>
-        <Label 
-            Grid.Column="1"
-            Text="{Binding Description}"
-            VerticalOptions="Center" 
-            HorizontalOptions="Start" />
+        <VerticalStackLayout Grid.Column="1">
+            <Label 
+                Text="{Binding Description}"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start" />
+
+            <Label 
+                Text="{Binding Support}"
+                FontAttributes="Italic"
+                FontSize="10"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start" />
+        </VerticalStackLayout>
         <Label 
             Grid.Column="2"
             Text="{Binding Amount, StringFormat='{0:N2} €'}"

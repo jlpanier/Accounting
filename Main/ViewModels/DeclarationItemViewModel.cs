@@ -3,31 +3,31 @@ using System.Windows.Input;
 
 namespace Main.ViewModels
 {
-    public class DeclarationReadOnlyViewModel : BaseViewModel, IDeclarationViewModel
+    public class DeclarationItemViewModel : BaseViewModel, IDeclarationViewModel
     {
-        public ICommand ClickEditAmount => new Command<DeclarationReadOnlyViewModel>(OnEdit);
+        public ICommand ClickEditAmount => new Command<DeclarationItemViewModel>(OnEdit);
 
         public int Id => Item.Id;
 
         public string Reference => Item.Reference;
 
-        public string Description { get; private set; }
+        public string Description => Item.Description;
 
-        public double Amount { get; private set; }
+        public string Support => Item.Support;
+
+        public double Amount => Item.Amount;
 
         public int Ordre { get; private set; }
 
         private readonly TaxItem Item;
 
-        public DeclarationReadOnlyViewModel(TaxItem item, int ordre)
+        public DeclarationItemViewModel(TaxItem item, int ordre)
         {
             Item = item;
-            Amount = Item.Amount;
-            Description = Item.Description;
             Ordre = ordre;
         }
 
-        private async void OnEdit(DeclarationReadOnlyViewModel line)
+        private async void OnEdit(DeclarationItemViewModel line)
         {
             if (!Item.IsReadonly)
             {

@@ -277,6 +277,11 @@ namespace Business
         }
         private TaxDefinition? _definitionLine = null;
 
+        /// <summary>
+        /// Aide à la déclaration en ligne
+        /// </summary>
+        public string Support => Definition.Support;
+
         #endregion
 
         #region constructeur
