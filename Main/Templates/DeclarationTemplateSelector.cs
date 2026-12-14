@@ -8,11 +8,6 @@ namespace Main.Templates
     public class DeclarationTemplateSelector : DataTemplateSelector
     {
         /// <summary>
-        /// Titre de la déclaration des revenus
-        /// </summary>
-        public required DataTemplate DeclarationTemplate { get; set; }
-
-        /// <summary>
         /// Line de la déclaration des revenus
         /// </summary>
         public required DataTemplate DeclarationHeaderTemplate { get; set; }
@@ -20,26 +15,21 @@ namespace Main.Templates
         /// <summary>
         /// Ligne de la déclaration des revenus en lecture seule
         /// </summary>
-        public required DataTemplate DeclarationReadOnlyTemplate { get; set; }
+        public required DataTemplate DeclarationItemTemplate { get; set; }
 
         /// <summary>
         /// Line de la déclaration des revenus
         /// </summary>
         public required DataTemplate DeclarationSubItemTemplate { get; set; }
 
-        /// <summary>
-        /// Line de la déclaration des revenus
-        /// </summary>
-        public required DataTemplate DeclarationSubTotalTemplate { get; set; }
-
         protected override DataTemplate OnSelectTemplate(object item, BindableObject container)
         {
             return item switch
             {
                 DeclarationHeaderViewModel => DeclarationHeaderTemplate,
-                DeclarationReadOnlyViewModel => DeclarationReadOnlyTemplate,
+                DeclarationReadOnlyViewModel => DeclarationItemTemplate,
                 DeclarationOrganismLineViewModel => DeclarationSubItemTemplate,
-                _ => DeclarationReadOnlyTemplate
+                _ => DeclarationItemTemplate
             };
         }
     }

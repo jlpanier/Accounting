@@ -21,14 +21,16 @@
         <DataTemplate x:Key="DeclarationHeaderTemplate">
             <templates:DeclarationHeaderTemplate />
         </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationItemTemplate">
+            <templates:DeclarationItemTemplate />
+        </DataTemplate>
         
         <DataTemplate x:Key="DeclarationSubItemTemplate">
             <templates:DeclarationSubItemTemplate />
         </DataTemplate>
 
-        <DataTemplate x:Key="DeclarationReadOnlyTemplate">
-            <templates:DeclarationReadOnlyTemplate />
-        </DataTemplate>
+
 
         <!-- ===================== -->
         <!--   TEMPLATE SELECTOR   -->
@@ -37,7 +39,7 @@
         <selectors:DeclarationTemplateSelector 
             x:Key="DeclarationSelector"
             DeclarationHeaderTemplate="{StaticResource DeclarationHeaderTemplate}" 
-            DeclarationReadOnlyTemplate="{StaticResource DeclarationReadOnlyTemplate}" 
+            DeclarationItemTemplate="{StaticResource DeclarationItemTemplate}" 
             DeclarationSubItemTemplate="{StaticResource DeclarationSubItemTemplate}" 
             />
 

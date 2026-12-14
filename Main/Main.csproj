@@ -132,8 +132,8 @@
 	  <Compile Update="Pages\TaxPage.xaml.cs">
 	    <DependentUpon>TaxPage.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Templates\DeclarationReadOnlyTemplate.xaml.cs">
-	    <DependentUpon>DeclarationReadOnlyTemplate.xaml</DependentUpon>
+	  <Compile Update="Templates\DeclarationItemTemplate.xaml.cs">
+	    <DependentUpon>DeclarationItemTemplate.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="Templates\DeclarationHeaderTemplate.xaml.cs">
 	    <DependentUpon>DeclarationHeaderTemplate.xaml</DependentUpon>
@@ -222,7 +222,7 @@
 	  <MauiXaml Update="Pages\DefinitionTaxLinesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Templates\DeclarationReadOnlyTemplate.xaml">
+	  <MauiXaml Update="Templates\DeclarationItemTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Templates\DeclarationLineTemplate.xaml">
