@@ -36,7 +36,7 @@ namespace Main.Templates
         {
             return item switch
             {
-                DeclarationHeaderViewModel => DeclarationTemplate,
+                DeclarationHeaderViewModel => DeclarationHeaderTemplate,
                 DeclarationReadOnlyViewModel => DeclarationReadOnlyTemplate,
                 DeclarationOrganismLineViewModel => DeclarationSubItemTemplate,
                 _ => DeclarationReadOnlyTemplate

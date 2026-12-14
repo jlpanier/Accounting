@@ -21,12 +21,7 @@
         <DataTemplate x:Key="DeclarationHeaderTemplate">
             <templates:DeclarationHeaderTemplate />
         </DataTemplate>
-
         
-        <DataTemplate x:Key="DeclarationTemplate">
-            <templates:DeclarationTemplate />
-        </DataTemplate>
-
         <DataTemplate x:Key="DeclarationSubItemTemplate">
             <templates:DeclarationSubItemTemplate />
         </DataTemplate>
@@ -41,7 +36,6 @@
 
         <selectors:DeclarationTemplateSelector 
             x:Key="DeclarationSelector"
-            DeclarationTemplate="{StaticResource DeclarationTemplate}"
             DeclarationHeaderTemplate="{StaticResource DeclarationHeaderTemplate}" 
             DeclarationReadOnlyTemplate="{StaticResource DeclarationReadOnlyTemplate}" 
             DeclarationSubItemTemplate="{StaticResource DeclarationSubItemTemplate}" 
