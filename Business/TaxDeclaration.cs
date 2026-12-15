@@ -33,7 +33,7 @@
         public void Load()
         {
             var taxdefinitions = TaxDefinition.All.Where(_ => _.Declaration == Declaration);
-            foreach (var taxdefinition in taxdefinitions)
+            foreach (var taxdefinition in taxdefinitions.OrderBy(_=>_.Reference))
             {
                 Items.AddRange(TaxItem.GetTaxItems(Year, taxdefinition));
             }

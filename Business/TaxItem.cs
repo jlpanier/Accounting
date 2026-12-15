@@ -1,9 +1,11 @@
 ﻿using Common;
 using Repository.Dbo;
 using Repository.Entities;
-using System.Security.Principal;
+using System.Reflection;
+using System.Xml.Linq;
 using static Business.BaseAccount;
 using static Business.TaxDefinition;
+using static SQLite.SQLite3;
 
 
 namespace Business
@@ -124,11 +126,6 @@ namespace Business
         public static TaxItem? Select(int year, string declaration, string reference, int organismId = 0, int bankAccountId = 0, Countries country= Countries.None) => All.FirstOrDefault(_ => _.Year == year && _.Declaration == declaration && _.Reference == reference && _.OrganismId == organismId && _.BankAccountId == bankAccountId && _.CodeCountry == country.GetCodeValue());
 
         /// <summary>
-        /// Sélection d'une ligne de la déclaration des revenus pour une ligne de compte bancaire
-        /// </summary>
-        public static TaxItem? SelectByBankAccount(int year, string declaration, string reference, int bankAccountId = 0) => All.FirstOrDefault(_ => _.Year == year && _.Declaration == declaration && _.Reference == reference && _.BankAccountId == bankAccountId);
-
-        /// <summary>
         /// Récupère les éléments de la déclaration fiscale
         /// </summary>
         /// <param name="year"></param>
@@ -155,6 +152,22 @@ namespace Business
                     break;
                 case "2TS":
                     result = TaxItemScpi(year, definition);
+                    break;
+                case "211":
+                    if (definition.Declaration=="2044")
+                    {
+                        result = TaxItemAppartment(year);
+                    }
+                    break;
+                case "215":
+                case "221":
+                case "222":
+                case "224":
+                case "229":
+                case "240":
+                case "261":
+                case "263":
+                case "420":
                     break;
                 default:
                     result = new List<TaxItem>() { Default(year, definition) };
@@ -310,6 +323,16 @@ namespace Business
             {
                 Compute();
             }
+            switch (Item.Reference)
+            {
+                case "212":
+                case "213":
+                case "214":
+                case "227":
+                case "230":
+                    TaxItemAppartment(Year);
+                    break;
+            }
         }
 
         /// <summary>
@@ -343,6 +366,14 @@ namespace Business
                     }
                     break;
                 case "4BA":
+                case "215":
+                case "221":
+                case "222":
+                case "229":
+                case "240":
+                case "261":
+                case "263":
+                case "420":
                     break;
                 case "004":
                 case "2TR":
@@ -412,16 +443,19 @@ namespace Business
                     {
                         item.Save(item.Note, total);
                     }
-                    item = TaxItem.All.Where(_ => _.Year == Year && _.Declaration == "2042" && _.Reference == "4BA" && _.OrganismId == 0 && _.BankAccountId == 0).FirstOrDefault();
-                    if (item == null)
-                    {
-                        TaxItem.Create(Year, "2042", "4BA", "", Countries.None, 0, 0, total);
-                    }
-                    else
-                    {
-                        item.Save(item.Note, total);
-                    }
 
+                    
+                    item = SetAmount(Year, "2042", "4BA", "", total);
+                    break;
+                case "212":
+                case "213":
+                case "214":
+                case "223":
+                case "224":
+                case "225":
+                case "226":
+                case "227":
+                case "230":
                     break;
             }
         }
@@ -493,6 +527,84 @@ namespace Business
                 ?? TaxItem.Create(year, taxdefinition.Declaration, taxdefinition.Reference, "", Countries.None, 0, 0, amount));
 
             return result;
+        }
+
+        private static List<TaxItem> TaxItemAppartment(int year)
+        {
+            var result = new List<TaxItem>();
+            var starton = new DateTime(year - 1, 1, 1);
+            var endon = new DateTime(year, 1, 1);
+            string note = string.Empty;
+            var amount211 = 0.0;
+            var amount221 = 0.0;
+            var amount229 = 0.0;
+            int nbrappartment = 0;
+            var items = BankAccount.Accounts.Where(_ => _.Type == AccountType.Appartment);
+            foreach (var item in items)
+            {
+                if (item is Appartement appartment)
+                {
+                    nbrappartment++;
+                    note += appartment.Name;
+                    amount211 += appartment.Balances.Where(_ => _.EffectiveOn >= starton && _.EffectiveOn < endon).Select(_ => _.Rent).Sum();
+                    amount221 += appartment.Balances.Where(_ => _.EffectiveOn >= starton && _.EffectiveOn < endon).Select(_ => _.Gestion + _.Garantee).Sum();
+                    amount229 += appartment.Balances.Where(_ => _.EffectiveOn >= starton && _.EffectiveOn < endon).Select(_ => _.Syndic).Sum();
+                }
+            }
+
+            var taxitem = SetAmount(year, "2044", "211", "", amount211);
+            result.Add(taxitem);
+
+            var references = new string[] { "211", "212", "213", "214" };
+            var amount215 = TaxItem.All.Where(_ => _.Year == year && _.Declaration == "2044" && references.Contains(_.Reference) && _.OrganismId == 0 && _.BankAccountId == 0).Select(_ => _.Amount).Sum();
+            taxitem = SetAmount(year, "2044", "215", "", amount215);
+            result.Add(taxitem);
+
+            taxitem = SetAmount(year, "2044", "221", "", amount221);
+            result.Add(taxitem);
+
+            double amount222 = 20 * nbrappartment;
+            taxitem = SetAmount(year, "2044", "222", "", amount222);
+            result.Add(taxitem);
+
+            taxitem = SetAmount(year, "2044", "229", "Charge Damoiseau", amount229);
+            result.Add(taxitem);
+
+            references = new string[] { "221", "222", "223", "224", "224bis", "225", "226", "227", "228", "229" };
+            var amount240 = TaxItem.All.Where(_ => _.Year == year && _.Declaration == "2044" && references.Contains(_.Reference) && _.OrganismId == 0 && _.BankAccountId == 0).Select(_ => _.Amount).Sum()
+                - TaxItem.All.Where(_ => _.Year == year && _.Declaration == "2044" && _.Reference == "230" && _.OrganismId == 0 && _.BankAccountId == 0).Select(_ => _.Amount).Sum();
+            taxitem = SetAmount(year, "2044", "240", "Total des frais", amount240);
+            result.Add(taxitem);
+
+            var amount261 = amount215 - amount240; // -amount250
+            taxitem = SetAmount(year, "2044", "261", "", amount261);
+            result.Add(taxitem);
+
+            var amount262 = TaxItem.Select(year, "2044", "262", 0, 0)?.Amount ?? 0.0;
+            var amount263 = amount261 + amount262; 
+            taxitem = SetAmount(year, "2044", "263", "Bénéfice", amount263);
+            result.Add(taxitem);
+
+            var amount114 = TaxItem.Select(year, "2044", "114", 0, 0)?.Amount ?? 0.0; // case D
+            taxitem = SetAmount(year, "2044", "420", "", amount263 + amount114);
+            taxitem = SetAmount(year, "2042", "4BA", "", amount263 + amount114);
+            result.Add(taxitem);
+
+            return result;
+        }
+
+        private static TaxItem SetAmount(int year, string declaration, string reference, string note, double amount)
+        {
+            var taxitem = TaxItem.Select(year, declaration, reference, 0, 0);
+            if (taxitem == null)
+            {
+                taxitem = TaxItem.Create(year, declaration, reference, note, Countries.None, 0, 0, amount);
+            }
+            else
+            {
+                taxitem.Save(note, amount);
+            }
+            return taxitem;
         }
     }
 }

@@ -1,7 +1,6 @@
 ﻿using Common;
 using Repository.Dbo;
 using Repository.Entities;
-using static Business.BaseAccount;
 
 namespace Business
 {
@@ -61,7 +60,7 @@ namespace Business
         /// <summary>
         /// Sélection d'une ligne de la déclaration des revenus
         /// </summary>
-        public static TaxDefinition Select(string declaration, string reference) => All.First(_ => _.Reference == reference && _.Declaration == declaration);
+        public static TaxDefinition Select(string declaration, string reference) => All.FirstOrDefault(_ => _.Reference == reference && _.Declaration == declaration) ?? All.First(_ => _.Declaration == declaration);
 
         /// <summary>
         /// Liste de toutes les lignes de la déclaration des revenus
@@ -103,42 +102,43 @@ namespace Business
             Create("2042", "3VZ", "Plus-values nettes de cession d’immeubles ou de biens meubles déjà imposées à 19%",  LineType.Organism, false);
             Create("2042", "4BA", "Revenus fonciers imposables REELS",  LineType.Organism, false);
             Create("2042", "4BL", "dont revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Organism, false);
-            Create("2042", "4EA", "Revenus exonérés retenus pour le calcul du taux effectif",  LineType.Organism, false);
+            Create("2042", "4EA", "Revenus exonérés retenus pour le calcul du taux effectif",  LineType.Organism, true, "Report de la déclaration 2047 ligne 114");
             Create("2042", "4EB", "Charges déductibles", LineType.Default, true);
             Create("2042", "6DE", "Montant de la CSG déductible prérenseigné", LineType.Default, true);
-            Create("2042", "6NS", "Cotisations versées sur les nouveaux plans d'épargne retraite", LineType.Default, true);
-            Create("2042", "8TK", "Revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Organism, false);
+            Create("2042", "6NS", "Cotisations versées sur les nouveaux plans d'épargne retraite", LineType.Default, false, "PER / Assurance vie");
+            Create("2042", "8TK", "Revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Organism, true, "Report déclaration 2047 - Rubrique 006");
             Create("2042", "8TI", "Revenus exonérés retenus pour le calcul du taux effectif autres que les salaires et pensions", LineType.Default, true);
-            Create("2042", "8HV", "Prélèvement à la source sur salaires et pensions", LineType.Default, true, "Dernier bulletin de salaire de l'année - Impôt sur le revenu prélevé à la source");
-            Create("2042", "8HW", "Acomptes d'impôt sur le revenu déjà payés", LineType.Default, true, "Acompte - Direction Générale des Finances Publiques : Revenus fonciers");
-            Create("2042", "8HX", "Acomptes de prélèvements sociaux déjà payés", LineType.Default, true, "Acompte - Direction Générale des Finances Publiques : Prélèvements sociaux sur revenus fonciers");
+            Create("2042", "8HV", "Prélèvement à la source sur salaires et pensions", LineType.Default, false, "Dernier bulletin de salaire de l'année - Impôt sur le revenu prélevé à la source");
+            Create("2042", "8HW", "Acomptes d'impôt sur le revenu déjà payés", LineType.Default, false, "Acompte - Direction Générale des Finances Publiques : Revenus fonciers");
+            Create("2042", "8HX", "Acomptes de prélèvements sociaux déjà payés", LineType.Default, false, "Acompte - Direction Générale des Finances Publiques : Prélèvements sociaux sur revenus fonciers");
 
             Create("2044", "111", "Revenus bruts",  LineType.Organism, false);
             Create("2044", "112", "Frais et charges (sauf intérêts d'emprunt)",  LineType.Organism, false);
-            Create("2044", "113", "Intérêts d'emprunt",  LineType.Organism, false);
+            Create("2044", "113", "Intérêts d'emprunt", LineType.Organism, false, "Appartement somme des loyers brut - Compte rendu de gestion"); 
             Create("2044", "114", "Bénéfice (+) ou déficit (-) (lignes 111-112-113)",  LineType.Organism, false);
-            Create("2044", "211", "Loyers (ou fermages) bruts encaissés", LineType.Default, true);
-            Create("2044", "212", "Dépenses mises par convention à la charge des locataires", LineType.Default, true);
-            Create("2044", "213", "Recettes brutes diverses (y compris subventions ANAH et indemnités d'assurance)", LineType.Default, true);
-            Create("2044", "214", "Valeur locative réelle des propriétés dont vous vous réservez la jouissance", LineType.Default, true);
-            Create("2044", "215", "Total des recettes : lignes 211 à 214", LineType.Default, true);
-            Create("2044", "221", "Frais d'administration et de gestion", LineType.Default, true);
-            Create("2044", "222", "Autres frais de gestion", LineType.Default, true);
+            Create("2044", "211", "Loyers (ou fermages) bruts encaissés", LineType.Default, true, "Loyer provenant des appartements");
+            Create("2044", "212", "Dépenses mises par convention à la charge des locataires", LineType.Default, false);
+            Create("2044", "213", "Recettes brutes diverses (y compris subventions ANAH et indemnités d'assurance)", LineType.Default, false);
+            Create("2044", "214", "Valeur locative réelle des propriétés dont vous vous réservez la jouissance", LineType.Default, false);
+            Create("2044", "215", "Total des recettes : lignes 211 à 214", LineType.Default, true, "Total des recettes");
+            Create("2044", "221", "Frais d'administration et de gestion", LineType.Default, true, "Somme des frais de gestion et de garantie");
+            Create("2044", "222", "Autres frais de gestion", LineType.Default, true, "20.00 € par appartement");
             Create("2044", "223", "Primes d'assurance", LineType.Default, true);
-            Create("2044", "224-1", "Dépenses de réparation, d’entretien et d’amélioration", LineType.Default, true);
-            Create("2044", "224-2", "En cas d’option : dépenses de travaux de rénovation énergétique", LineType.Default, true);
+            Create("2044", "224", "Dépenses de réparation, d’entretien et d’amélioration", LineType.Default, true);
+            Create("2044", "224bis", "En cas d’option : dépenses de travaux de rénovation énergétique", LineType.Default, true);
             Create("2044", "225", "Charges récupérables non récupérées au départ du locataire", LineType.Default, true);
             Create("2044", "226", "Indemnités d'éviction, frais de relogement", LineType.Default, true);
-            Create("2044", "227", "Taxes foncières, taxes annexes de N-1", LineType.Default, true);
+            Create("2044", "227", "Taxes foncières, taxes annexes de N-1", LineType.Default, false, "Total taxe foncière - taxe ordures ménagères");
             Create("2044", "228", "Déductions spécifiques", LineType.Default, true);
-            Create("2044", "229", "Provisions pour charges payées en N-1", LineType.Default, true);
-            Create("2044", "230", "Régularisation des provisions pour charges déduites au titre de N-2", LineType.Default, true);
-            Create("2044", "240", "Total des frais et charges : lignes 221 à 229 - ligne 230", LineType.Default, true);
+            Create("2044", "229", "Provisions pour charges payées en N-1", LineType.Default, false, "Charge de l'immeuble - cabinet Damoiseau");
+            Create("2044", "230", "Régularisation des provisions pour charges déduites au titre de N-2", LineType.Default, false, "Décomptes des charges cabinet Damoiseau (Locatif)");
+            Create("2044", "240", "Total des frais et charges : lignes 221 à 229 - ligne 230", LineType.Default, true, "Total des frais");
             Create("2044", "250", "Intérêts d'emprunt (remplir également la rubrique 410)", LineType.Default, true);
             Create("2044", "260", "REVENUS FONCIERS TAXABLES", LineType.Default, true);
-            Create("2044", "261", "Ligne 215 - ligne 240 - ligne 250", LineType.Default, true);
+            Create("2044", "261", "Ligne 215 - ligne 240 - ligne 250", LineType.Default, true, "Gain du revenu foncier");
             Create("2044", "262", "Réintégration du supplément de déduction", LineType.Default, true);
             Create("2044", "263", "Bénéfice (+) ou déficit (-) : ligne 261 + ligne 262", LineType.Default, true);
+            Create("2044", "420", " Résultat : bénéfice ou déficit total - ligne 114 + ligne 263", LineType.Default, true);
 
             Create("2047", "004", "Revenus fonciers imposables en France", LineType.Organism, false);
             Create("2047", "006", "Revenus imposables ouvrant droit à un crédit d'impôt égal au montant de l'impôt français", LineType.Country, false);
@@ -146,9 +146,9 @@ namespace Business
             Create("2047", "233", "Intérêts - Montant net encaissé", LineType.Default, true);
             Create("2047", "237", "Intérêts - Crédit d'impôt retenu", LineType.Default, true);
             Create("2047", "238", "Intérêts Crédit d'impôt inclus", LineType.Default, true);
-            Create("2047", "250", "Intérêts n'ouvrant pas droit à crédit d'impôt", LineType.Default, true);
-            Create("2047", "251", "Total des intérêts imposables / dont intérêts et autre produits de placement à revenu fixe", LineType.Default, true);
-            Create("2047", "252", "Total des intérêts imposables / dont intérêts et autre produits de placement à revenu fixe", LineType.Default, true);
+            Create("2047", "250", "Intérêts n'ouvrant pas droit à crédit d'impôt", LineType.Default, false);
+            Create("2047", "251", "Total des intérêts imposables / dont intérêts et autre produits de placement à revenu fixe", LineType.Default, false, "Relevé fiscal SCPI");
+            Create("2047", "252", "Total des intérêts imposables / dont intérêts et autre produits de placement à revenu fixe", LineType.Default, false, "Relevé fiscal SCPI");
 
         }
 
