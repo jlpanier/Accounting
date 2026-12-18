@@ -104,7 +104,7 @@ namespace Business
             Create("2042", "4BL", "dont revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Default, true, "Report Rubrique 6");
             Create("2042", "4EA", "Revenus exonérés retenus pour le calcul du taux effectif",  LineType.Organism, true, "Report de la déclaration 2047 ligne 114");
             Create("2042", "4EB", "Charges déductibles", LineType.Default, true);
-            Create("2042", "6DE", "Montant de la CSG déductible prérenseigné", LineType.Default, true);
+            Create("2042", "6DE", "Montant de la CSG déductible prérenseigné", LineType.Default, false);
             Create("2042", "6NS", "Cotisations versées sur les nouveaux plans d'épargne retraite", LineType.Default, true, "PER / Assurance vie");
             Create("2042", "8TK", "Revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Organism, true, "Report déclaration 2047 - Rubrique 006");
             Create("2042", "8TI", "Revenus exonérés retenus pour le calcul du taux effectif autres que les salaires et pensions", LineType.Default, true);

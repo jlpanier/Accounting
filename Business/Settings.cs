@@ -174,5 +174,11 @@ namespace Business
         /// Nom par defaut de l'application (popup)
         /// </summary>
         public string Name => GetString("application.name", "Accounting");
+
+        /// <summary>
+        /// Déclaration 2047 ligne 222 : 20.0 euro par appartement
+        /// </summary>
+        public double Taxe2047Ligne222 => GetDouble("taxes.2047.222", 20.0);
+
     }
 }

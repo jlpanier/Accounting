@@ -26,7 +26,11 @@ namespace Main.ViewModels
 
         public DeclarationOrganismLineViewModel(TaxItem item, int ordre)
         {
-            var organism = Organism.All.First(_ => _.Id == item.OrganismId);
+            var organism = Organism.All.FirstOrDefault(_ => _.Id == item.OrganismId);
+            if (organism==null)
+            {
+                throw new Exception($"Organisme inconnu ({item.OrganismId})!");
+            }
             var account = BankAccount.Accounts.FirstOrDefault(_ => _.BankAccountId == item.BankAccountId);
             if (account == null)
             {

@@ -4,7 +4,7 @@
              xmlns:viewmodel="clr-namespace:Main.ViewModels"
              x:Class="Main.Templates.DeclarationItemTemplate">
 
-    <Grid ColumnDefinitions="80,*,Auto">
+    <Grid ColumnDefinitions="Auto,*,Auto">
         <Grid.GestureRecognizers>
             <TapGestureRecognizer 
                     Command="{Binding ClickEditAmount}"
@@ -13,21 +13,16 @@
         <Label 
             Grid.Column="0"
             Text="{Binding Reference}"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center"
-            Padding="12"/>
+            Style="{StaticResource LabelItem}"
+            />
         <VerticalStackLayout Grid.Column="1">
             <Label 
                 Text="{Binding Description}"
-                VerticalOptions="Center" 
-                HorizontalOptions="Start" />
+                Style="{StaticResource LabelLigne1}" />
 
             <Label 
                 Text="{Binding Support}"
-                FontAttributes="Italic"
-                FontSize="10"
-                VerticalOptions="Center" 
-                HorizontalOptions="Start" />
+                Style="{StaticResource LabelLigne2}" />
         </VerticalStackLayout>
         <Label 
             Grid.Column="2"

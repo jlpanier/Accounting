@@ -45,19 +45,26 @@
 
     </ContentPage.Resources>
 
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0,12,0,0" Padding="0">
+
+            <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+            <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+            <Border Grid.Row="2" Margin="12" Style="{StaticResource StyleBorder}">
+
+                <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0" ItemTemplate="{StaticResource DeclarationSelector}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="6" />
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+
+            </Border>
+
     
-    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0" Padding="0">
+        </Grid>
 
-        <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
-        <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
-
-        <Border Grid.Row="2" Margin="12" Style="{StaticResource StyleBorder}">
-
-            <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0" ItemTemplate="{StaticResource DeclarationSelector}" />
-
-        </Border>
-
-        <Button Grid.Row="3" Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClickTaxDefinition}" />
+        <Button Margin="0,0,12,6" Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClickTaxDefinition}" />
 
     </Grid>
 

@@ -546,7 +546,7 @@ namespace Business
             taxitem = SetAmount(year, "2044", "221", "", amount221);
             result.Add(taxitem);
 
-            double amount222 = 20 * nbrappartment;
+            double amount222 = Settings.Instance.Taxe2047Ligne222 * nbrappartment;
             taxitem = SetAmount(year, "2044", "222", "", amount222);
             result.Add(taxitem);
 
