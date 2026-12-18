@@ -100,12 +100,12 @@ namespace Business
             Create("2042", "2CG", "Revenus déjà soumis aux prélèvements sociaux sans CSG déductible",  LineType.Organism, false);
             Create("2042", "2BH2", "Revenus financiers / Revenus déjà soumis aux prélèvements sociaux avec CSG déductible", LineType.Default, true);
             Create("2042", "3VZ", "Plus-values nettes de cession d’immeubles ou de biens meubles déjà imposées à 19%",  LineType.Organism, false);
-            Create("2042", "4BA", "Revenus fonciers imposables REELS",  LineType.Organism, false);
-            Create("2042", "4BL", "dont revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Organism, false);
+            Create("2042", "4BA", "Revenus fonciers imposables REELS",  LineType.Default, true, "Report 2044 ligne 114 + ligne 263");
+            Create("2042", "4BL", "dont revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Default, true, "Report Rubrique 6");
             Create("2042", "4EA", "Revenus exonérés retenus pour le calcul du taux effectif",  LineType.Organism, true, "Report de la déclaration 2047 ligne 114");
             Create("2042", "4EB", "Charges déductibles", LineType.Default, true);
             Create("2042", "6DE", "Montant de la CSG déductible prérenseigné", LineType.Default, true);
-            Create("2042", "6NS", "Cotisations versées sur les nouveaux plans d'épargne retraite", LineType.Default, false, "PER / Assurance vie");
+            Create("2042", "6NS", "Cotisations versées sur les nouveaux plans d'épargne retraite", LineType.Default, true, "PER / Assurance vie");
             Create("2042", "8TK", "Revenus de source étrangère ouvrant droit à un crédit d’impôt égal à l’impôt français",  LineType.Organism, true, "Report déclaration 2047 - Rubrique 006");
             Create("2042", "8TI", "Revenus exonérés retenus pour le calcul du taux effectif autres que les salaires et pensions", LineType.Default, true);
             Create("2042", "8HV", "Prélèvement à la source sur salaires et pensions", LineType.Default, false, "Dernier bulletin de salaire de l'année - Impôt sur le revenu prélevé à la source");

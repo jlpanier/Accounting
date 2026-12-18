@@ -1,11 +1,8 @@
 ﻿using Common;
 using Repository.Dbo;
 using Repository.Entities;
-using System.Reflection;
-using System.Xml.Linq;
 using static Business.BaseAccount;
 using static Business.TaxDefinition;
-using static SQLite.SQLite3;
 
 
 namespace Business
@@ -168,6 +165,9 @@ namespace Business
                 case "261":
                 case "263":
                 case "420":
+                    break;
+                case "6NS":
+                    result = TaxItemAssuranceVie(year);
                     break;
                 default:
                     result = new List<TaxItem>() { Default(year, definition) };
@@ -346,24 +346,10 @@ namespace Business
             {
                 case "006":
                     total = TaxItem.All.Where(_ => _.Year == Year && _.Declaration == Declaration && _.Reference == Reference && _.OrganismId > 0 && !string.IsNullOrWhiteSpace(_.CodeCountry)).Select(_ => _.Amount).Sum();
-                    item = TaxItem.All.Where(_ => _.Year == Year && _.Declaration == Declaration && _.Reference == Reference && _.OrganismId == 0 && _.BankAccountId == 0).FirstOrDefault();
-                    if (item == null)
-                    {
-                        TaxItem.Create(Year, Declaration, Reference, "", Countries.None, 0, 0, total);
-                    }
-                    else
-                    {
-                        item.Save(item.Note, total);
-                    }
-                    item = TaxItem.All.Where(_ => _.Year == Year && _.Declaration == "2042" && _.Reference == "8TK" && _.OrganismId == 0 && _.BankAccountId == 0).FirstOrDefault();
-                    if (item == null)
-                    {
-                        TaxItem.Create(Year, "2042", "8TK", "", Countries.None, 0, 0, total);
-                    }
-                    else
-                    {
-                        item.Save(item.Note, total);
-                    }
+                    SetAmount(Year, Declaration, Reference, "", total);
+                    SetAmount(Year, "2042", "8TK", "", total);
+                    SetAmount(Year, "2042", "4BL", "", total);
+
                     break;
                 case "4BA":
                 case "215":
@@ -443,9 +429,6 @@ namespace Business
                     {
                         item.Save(item.Note, total);
                     }
-
-                    
-                    item = SetAmount(Year, "2042", "4BA", "", total);
                     break;
                 case "212":
                 case "213":
@@ -546,9 +529,9 @@ namespace Business
                 {
                     nbrappartment++;
                     note += appartment.Name;
-                    amount211 += appartment.Balances.Where(_ => _.EffectiveOn >= starton && _.EffectiveOn < endon).Select(_ => _.Rent).Sum();
-                    amount221 += appartment.Balances.Where(_ => _.EffectiveOn >= starton && _.EffectiveOn < endon).Select(_ => _.Gestion + _.Garantee).Sum();
-                    amount229 += appartment.Balances.Where(_ => _.EffectiveOn >= starton && _.EffectiveOn < endon).Select(_ => _.Syndic).Sum();
+                    amount211 += appartment.Balances.Where(_ => _.EffectiveOn > starton && _.EffectiveOn <= endon).Select(_ => _.Rent).Sum();
+                    amount221 += appartment.Balances.Where(_ => _.EffectiveOn > starton && _.EffectiveOn <= endon).Select(_ => _.Gestion + _.Garantee).Sum();
+                    amount229 += appartment.Balances.Where(_ => _.EffectiveOn > starton && _.EffectiveOn <= endon).Select(_ => _.Syndic).Sum();
                 }
             }
 
@@ -588,10 +571,38 @@ namespace Business
             var amount114 = TaxItem.Select(year, "2044", "114", 0, 0)?.Amount ?? 0.0; // case D
             taxitem = SetAmount(year, "2044", "420", "", amount263 + amount114);
             taxitem = SetAmount(year, "2042", "4BA", "", amount263 + amount114);
-            result.Add(taxitem);
 
             return result;
         }
+
+        private static List<TaxItem> TaxItemAssuranceVie(int year)
+        {
+            var result = new List<TaxItem>();
+            var starton = new DateTime(year - 1, 1, 1);
+            var endon = new DateTime(year, 1, 1);
+            string note = string.Empty;
+            var startAmount = 0.0;
+            var endAmount = 0.0;
+            var items = BankAccount.Accounts.Where(_ => _.Type == AccountType.AssuranceVie);
+            foreach (var item in items)
+            {
+                if (item is AssuranceVie account)
+                {
+                    note += account.Name;
+                    var effectiveOn = account.Balances.Where(_ => _.EffectiveOn < starton).Select(_ => _.EffectiveOn).Max();
+                    startAmount = account.Balances.First(_ => _.EffectiveOn == effectiveOn).Balance;
+                    effectiveOn = account.Balances.Where(_ => _.EffectiveOn < endon).Select(_ => _.EffectiveOn).Max();
+                    endAmount = account.Balances.First(_ => _.EffectiveOn == effectiveOn).Balance;
+                }
+            }
+            var amount= endAmount>startAmount ? endAmount - startAmount : 0.0;
+            var taxitem = SetAmount(year, "2042", "6NS", note, amount);
+            result.Add(taxitem);
+
+
+            return result;
+        }
+
 
         private static TaxItem SetAmount(int year, string declaration, string reference, string note, double amount)
         {
