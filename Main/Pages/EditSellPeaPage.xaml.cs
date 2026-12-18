@@ -11,11 +11,11 @@ public partial class EditSellPeaPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is EditSellPeaViewModel vm)
         {
-            if (query.TryGetValue("BankAccountId", out var objId) && objId is int bankAccountId)
+            if (query.TryGetValue(App.BankAccountId, out var objId) && objId is int bankAccountId)
             {
-                if (query.TryGetValue("EffectiveOn", out var objDate) && objDate is DateTime effectiveOn)
+                if (query.TryGetValue(App.EffectiveOn, out var objDate) && objDate is DateTime effectiveOn)
                 {
-                    if (query.TryGetValue("Key", out var objkey) && objkey is int key)
+                    if (query.TryGetValue(App.Key, out var objkey) && objkey is int key)
                     {
                         vm.Init(bankAccountId, effectiveOn, key);
                     }

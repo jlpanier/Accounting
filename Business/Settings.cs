@@ -149,5 +149,36 @@ namespace Business
         /// Message boite de dialog
         /// </summary>
         public string DlgDownloads => GetString("dialog.download.sqlite", "Base de données envoyée copiée dans \"téléchargement\".");
+
+        /// <summary>
+        /// Nom de l'envoi du mail
+        /// </summary>
+        public string noreply => GetString("application.mailbox.sender", "noreply@jelosperone-accounting.com");
+
+        /// <summary>
+        /// Envoi du mail
+        /// </summary>
+        public string SentTo => GetString("application.mailbox.sender", "jean-luc.panier@outlook.com");
+
+        /// <summary>
+        /// Source mail
+        /// </summary>
+        public string Email => GetString("application.mailbox.mail", "jluc.panier@gmail.com");
+
+        /// <summary>
+        /// Source mail
+        /// </summary>
+        public string Pwd => GetString("application.mailbox.pwd", "*****");
+
+        /// <summary>
+        /// Nom par defaut de l'application (popup)
+        /// </summary>
+        public string Name => GetString("application.name", "Accounting");
+
+        /// <summary>
+        /// Déclaration 2047 ligne 222 : 20.0 euro par appartement
+        /// </summary>
+        public double Taxe2047Ligne222 => GetDouble("taxes.2047.222", 20.0);
+
     }
 }

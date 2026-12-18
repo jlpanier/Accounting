@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
@@ -147,24 +148,30 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEA account)
+            try
             {
-                var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key);
-                if (double.TryParse(Amount.Replace('.', ','), out double amount))
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEA account)
                 {
-                    if (transaction is null)
+                    var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key);
+                    if (double.TryParse(Amount.Replace('.', ','), out double amount))
                     {
-                        account.Dividende(SelectedShare.Id, EffectiveOn, amount);
-                    }
-                    else if (transaction is Dividende dividende)
-                    {
-                        dividende.Save(SelectedShare.Id, EffectiveOn, amount);
+                        if (transaction is null)
+                        {
+                            account.Dividende(SelectedShare.Id, EffectiveOn, amount);
+                        }
+                        else if (transaction is Dividende dividende)
+                        {
+                            dividende.Save(SelectedShare.Id, EffectiveOn, amount);
+                        }
                     }
                 }
-
+                await Shell.Current.GoToAsync("..");
             }
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
         /// <summary>
@@ -180,17 +187,23 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnDelete()
         {
-
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEA account)
+            try
             {
-                var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key && _.GetType() == typeof(Dividende));
-                if (transaction is Dividende dividende)
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEA account)
                 {
-                    dividende.Delete();
+                    var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key && _.GetType() == typeof(Dividende));
+                    if (transaction is Dividende dividende)
+                    {
+                        dividende.Delete();
+                    }
                 }
+                await Shell.Current.GoToAsync("..");
             }
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
     }

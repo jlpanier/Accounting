@@ -1,4 +1,5 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
 using System.Windows.Input;
 
 namespace Main.ViewModels
@@ -109,20 +110,27 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEA account)
+            try
             {
-                var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key);
-                if (transaction is null)
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEA account)
                 {
-                    account.AddTransfer(EffectiveOn, Amount);
+                    var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key);
+                    if (transaction is null)
+                    {
+                        account.AddTransfer(EffectiveOn, Amount);
+                    }
+                    else if (transaction is Transfer transfer)
+                    {
+                        transfer.Save(EffectiveOn, Amount);
+                    }
                 }
-                else if (transaction is Transfer transfer)
-                {
-                    transfer.Save(EffectiveOn, Amount);
-                }
+                await Shell.Current.GoToAsync("..");
             }
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
         /// <summary>
@@ -138,18 +146,24 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnDelete()
         {
-
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEA account)
+            try
             {
-                var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key && _.GetType() == typeof(Transfer));
-                if (transaction is Transfer transfer)
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEA account)
                 {
-                    transfer.Delete();
+                    var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key && _.GetType() == typeof(Transfer));
+                    if (transaction is Transfer transfer)
+                    {
+                        transfer.Delete();
+                    }
                 }
-            }
-            await Shell.Current.GoToAsync("..");
-        }
+                await Shell.Current.GoToAsync("..");
 
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
     }
 }

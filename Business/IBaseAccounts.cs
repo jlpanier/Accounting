@@ -18,9 +18,19 @@ namespace Business
         string Label { get; }
 
         /// <summary>
+        /// Type et label du compte bancaire
+        /// </summary>
+        string Name { get; }
+
+        /// <summary>
         /// Numéro du compte bancaire
         /// </summary>
         string AccountNo { get; }
+
+        /// <summary>
+        /// Identifiant de l'organisme
+        /// </summary>
+        int OrganismId { get; }
 
         /// <summary>
         /// Date d'ouverture du compte bancaire
@@ -40,7 +50,7 @@ namespace Business
         /// <summary>
         /// Sauvegarde du compte bancaire
         /// </summary>
-        void Save(string accountNo, string label, DateTime dtStart, DateTime dtEnd, AccountType accountType);
+        void Save(string accountNo, string label, int organismId, DateTime dtStart, DateTime dtEnd, AccountType accountType);
 
         void Delete();
     }

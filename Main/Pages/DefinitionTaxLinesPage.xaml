@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Main.ViewModels"
+             x:Class="Main.Pages.DefinitionTaxLinesPage"
+             Title="">
+
+    <ContentPage.BindingContext>
+        <vm:DefinitionTaxLinesViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <Label Grid.Row="0"  Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+        <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+        <Border Grid.Row="2" Style="{StaticResource StyleBorder}" Margin="12">
+
+            <CollectionView ItemsSource="{Binding Lines}" SelectionMode="None" Margin="0">
+
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="96,96,*">
+                        <Label Grid.Column="0" Text="Déclaration" Style="{StaticResource LabelItem}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Grid.Column="1" Text="Référence" Style="{StaticResource LabelItem}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Grid.Column="2" Text="Description" Style="{StaticResource LabelItem}" FontAttributes="Bold"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="0">
+                            <Grid ColumnDefinitions="96,96,*" >
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DefinitionTaxLinesViewModel}}, Path=ClickLine}"
+                                    CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Column="0" Text="{Binding Declaration}" Style="{StaticResource LabelItem}" HorizontalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{Binding Reference}" Style="{StaticResource LabelItem}" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding Description}" Style="{StaticResource LabelItem}"/>
+                            </Grid>
+                            <BoxView Style="{StaticResource SeparatorLine}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Border>
+        <Grid Grid.Row="3" Margin="0">
+            <Button Style="{StaticResource FloatingButtonMenu}" Text="🔄" HorizontalOptions="Start" Margin="12,0,0,12" Command="{Binding ClickInit}" />
+            <Button  Style="{StaticResource FloatingButtonPlus}" HorizontalOptions="End" Margin="0,0,12,12" Command="{Binding ClickAdd}" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

@@ -10,9 +10,9 @@ namespace Business
         /// <summary>
         /// Création d'un compte bancaire
         /// </summary>
-        public static SavingAccount Create(string label, string accountNo, DateTime dtStart, DateTime dtEnd)
+        public static SavingAccount Create(string label, string accountNo, int organismId, DateTime dtStart, DateTime dtEnd)
         {
-            var baseaccount = Create(label, accountNo, dtStart, dtEnd, AccountType.Saving);
+            var baseaccount = BalanceAccount.Create(label, accountNo, organismId, dtStart, dtEnd, AccountType.Saving);
             return new SavingAccount(baseaccount.Item);
         }
 

@@ -74,7 +74,7 @@ namespace Main.ViewModels
             {
                 await Shell.Current.GoToAsync("..", new Dictionary<string, object>
                 {
-                    { "AccountType", SelectedAccountType }
+                    { App.AccountTypes, SelectedAccountType }
                 }); // Retour à la page précédente
             }
             catch (Exception ex)

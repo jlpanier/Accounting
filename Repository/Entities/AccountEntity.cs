@@ -86,6 +86,21 @@ namespace Repository.Entities
         }
         private int _type;
 
+        [Column("OrganismId")]
+        public int OrganismId
+        {
+            get { return _organismId; }
+            set
+            {
+                if (_organismId != value)
+                {
+                    _organismId = value;
+                    NotifyPropertyChanged(nameof(OrganismId));
+                }
+            }
+        }
+        private int _organismId;
+
         [Column("StartOn")]
         public DateTime StartOn
         {

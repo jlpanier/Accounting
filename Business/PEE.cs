@@ -11,9 +11,9 @@ namespace Business
         /// <summary>
         /// Création d'un compte bancaire
         /// </summary>
-        public static PEE Create(string label, string accountNo, DateTime dtStart, DateTime dtEnd)
+        public static PEE Create(string label, string accountNo, int organismId, DateTime dtStart, DateTime dtEnd)
         {
-            var baseaccount = Create(label, accountNo, dtStart, dtEnd, AccountType.PEE);
+            var baseaccount = BaseAccount.Create(label, accountNo, organismId, dtStart, dtEnd, AccountType.PEE);
             return new PEE(baseaccount.Item);
         }
 

@@ -55,7 +55,7 @@ namespace Main.ViewModels
         public string _accountno = "";
 
         /// <summary>
-        /// CanDelete du compte
+        /// Year du compte
         /// </summary>
         public double Balance
         {
@@ -107,7 +107,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditAccountPage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = BankAccountId,
+                [App.BankAccountId] = BankAccountId,
             });
         }
 
@@ -118,8 +118,8 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditBalancePage)}", new Dictionary<string, object>
             {
-                ["BankAccountId"] = BankAccountId,
-                ["EffectiveOn"] = EffectiveOn,
+                [App.BankAccountId] = BankAccountId,
+                [App.EffectiveOn] = EffectiveOn,
             });
         }
     }

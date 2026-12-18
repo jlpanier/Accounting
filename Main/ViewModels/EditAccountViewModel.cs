@@ -1,4 +1,6 @@
 ﻿using Business;
+using FFImageLoading.Helpers;
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 using static Business.BaseAccount;
 
@@ -13,6 +15,11 @@ namespace Main.ViewModels
         /// Appel pour sélection du type de compte
         /// </summary>
         public ICommand TypeAccountCommand => new Command(OnTypeAccount);
+
+        /// <summary>
+        /// Appel pour sélection du type de compte
+        /// </summary>
+        public ICommand ClickOrganism => new Command(OnOrganism);
 
         /// <summary>
         /// Sauvegarde des données
@@ -81,6 +88,54 @@ namespace Main.ViewModels
         private string _accountNo = "";
 
         /// <summary>
+        /// Ensembles des organismes
+        /// </summary>
+        public ObservableCollection<Organism> Organisms
+        {
+            get => _organisms;
+            set
+            {
+                _organisms = value;
+                NotifyPropertyChanged(nameof(Organisms));
+            }
+        }
+        private ObservableCollection<Organism> _organisms = new ObservableCollection<Organism>();
+
+        /// <summary>
+        /// Organisme sélectionné pour ce compte
+        /// </summary>
+        public Organism? SelectedOrganism
+        {
+            get => _selectedOrganism;
+            set
+            {
+                if (_selectedOrganism != value)
+                {
+                    _selectedOrganism = value;
+                    NotifyPropertyChanged(nameof(SelectedOrganism));
+                }
+            }
+        }
+        private Organism? _selectedOrganism;
+
+        /// <summary>
+        /// Companie
+        /// </summary>
+        public string Organism
+        {
+            get => _organism;
+            set
+            {
+                if (_organism != value)
+                {
+                    _organism = value;
+                    NotifyPropertyChanged(nameof(Organism));
+                }
+            }
+        }
+        private string _organism = "";
+
+        /// <summary>
         /// Date de début validation du compte
         /// </summary>
         public DateTime StartDate
@@ -128,10 +183,12 @@ namespace Main.ViewModels
         /// </summary>
         public void Init(int bankAccountId)
         {
+            Organisms =new ObservableCollection<Organism>(Business.Organism.All);
             BankAccountId = bankAccountId;
             var account = BankAccount.GetById(BankAccountId);
             if (account is IBaseAccounts item)
             {
+                SelectedOrganism = Organisms.FirstOrDefault(_ => _.Id == item.OrganismId);
                 Label = item.Label;
                 AccountNo = item.AccountNo;
                 StartDate = item.StartOn;
@@ -157,31 +214,30 @@ namespace Main.ViewModels
             {
                 await Shell.Current.GoToAsync(nameof(SelectTypeAccountPage), new Dictionary<string, object>
                 {
-                    { "accounttype", SelectedAccountType }
+                    { App.AccountTypes, SelectedAccountType }
                 });
             }
             catch (Exception ex)
             {
-                // Préférer l'utilisation de la fenêtre courante (Windows[0].Page) plutôt que Application.Current.MainPage (obsolète).
-                var app = Application.Current;
-                var page = app?.Windows?.FirstOrDefault()?.Page as Page;
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
 
-                if (page != null)
+        /// <summary>
+        /// Sauvegarde des données
+        /// </summary>
+        public async void OnOrganism()
+        {
+            try
+            {
+                await Shell.Current.GoToAsync(nameof(ListOrganismPage), new Dictionary<string, object>
                 {
-                    // Si la navigation est disponible, afficher la popup modale
-                    if (page.Navigation != null)
-                    {
-                        await page.Navigation.PushModalAsync(new SimplePopupPage(ex.Message));
-                        return;
-                    }
-
-                    // Sinon, afficher une alerte simple
-                    await page.DisplayAlertAsync("Erreur", ex.Message, "OK");
-                    return;
-                }
-
-                // Si aucune fenêtre/page disponible, consigner l'erreur (évite les déréférencements null)
-                System.Diagnostics.Debug.WriteLine(ex.Message);
+                    { App.BankAccountId, BankAccountId }
+                });
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
 
@@ -195,36 +251,17 @@ namespace Main.ViewModels
                 var account = BankAccount.GetById(BankAccountId);
                 if (account is IBaseAccounts item)
                 {
-                    item.Save(AccountNo, Label, StartDate, EndDate, SelectedAccountType);
+                    item.Save(AccountNo, Label, SelectedOrganism?.Id ?? 0, StartDate, EndDate, SelectedAccountType);
                 }
                 else
                 {
-                    BankAccount.Create(AccountNo, Label, StartDate, EndDate, SelectedAccountType);
+                    BankAccount.Create(AccountNo, Label, SelectedOrganism?.Id ?? 0, StartDate, EndDate, SelectedAccountType);
                 }
                 await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
             catch (Exception ex)
             {
-                // Préférer l'utilisation de la fenêtre courante (Windows[0].Page) plutôt que Application.Current.MainPage (obsolète).
-                var app = Application.Current;
-                var page = app?.Windows?.FirstOrDefault()?.Page as Page;
-
-                if (page != null)
-                {
-                    // Si la navigation est disponible, afficher la popup modale
-                    if (page.Navigation != null)
-                    {
-                        await page.Navigation.PushModalAsync(new SimplePopupPage(ex.Message));
-                        return;
-                    }
-
-                    // Sinon, afficher une alerte simple
-                    await page.DisplayAlertAsync("Erreur", ex.Message, "OK");
-                    return;
-                }
-
-                // Si aucune fenêtre/page disponible, consigner l'erreur (évite les déréférencements null)
-                System.Diagnostics.Debug.WriteLine(ex.Message);
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
 
@@ -241,12 +278,19 @@ namespace Main.ViewModels
         /// </summary>
         public async void OnDelete()
         {
-            var account = BankAccount.GetById(BankAccountId);
-            if (account is IBaseAccounts item)
+            try
             {
-                item.Delete();
+                var account = BankAccount.GetById(BankAccountId);
+                if (account is IBaseAccounts item)
+                {
+                    item.Delete();
+                }
+                await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
-            await Shell.Current.GoToAsync(".."); // Retour à la page précédente
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
     }
 }

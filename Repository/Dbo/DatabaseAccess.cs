@@ -75,7 +75,7 @@ namespace Repository.Dbo
         {
             lock (dbLock)
             {
-                return Db.Query<AccountBalanceEntity>("SELECT * FROM ACCOUNT_BALANCE WHERE BankAccountId = ? and EffectiveOn = ?", id, effectiveOn);
+                return Db.Query<AccountBalanceEntity>("SELECT * FROM ACCOUNT_BALANCE WHERE BankAccountId = ? and Amount = ?", id, effectiveOn);
             }
         }
 
@@ -165,6 +165,7 @@ namespace Repository.Dbo
                 return Db.Query<MonthlyRentEntity>("SELECT * FROM RENT WHERE AppartmentId = ?", id);
             }
         }
+
         /// <summary>
         /// Chargement de la configuration
         /// </summary>
@@ -173,6 +174,39 @@ namespace Repository.Dbo
             lock (dbLock)
             {
                 return Db.Query<SettingsEntity>("SELECT * FROM SETTINGS");
+            }
+        }
+
+        /// <summary>
+        /// Définitions des lignes de la déclaration des revenus d'impôt
+        /// </summary>
+        public IEnumerable<TaxLineDefinitionEntity> GetTaxLineDefinition()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<TaxLineDefinitionEntity>("SELECT * FROM TAXDEFINITIONS");
+            }
+        }
+
+        /// <summary>
+        /// Lignes des déclarations des revenus d'impôt
+        /// </summary>
+        public IEnumerable<DeclarationEntity> GetTaxes()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<DeclarationEntity>("SELECT * FROM DECLARATIONS");
+            }
+        }
+
+        /// <summary>
+        /// Lignes des organismes financiers
+        /// </summary>
+        public IEnumerable<OrganismEntity> GetOrganisms()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<OrganismEntity>("SELECT * FROM ORGANISMS");
             }
         }
     }

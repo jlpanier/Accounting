@@ -11,73 +11,52 @@
         <viewmodel:EditAccountViewModel />
     </ContentPage.BindingContext>
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="22">
+        <VerticalStackLayout>
 
-            <Border StrokeShape="RoundRectangle 24"
-                    BackgroundColor="#EEF8E8"
-                    Padding="16">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Compte bancaire "
-                           FontSize="18"
-                           FontAttributes="Bold" />
-                    <Entry 
-                           Grid.Column="1"
-                           Placeholder="Label"
-                           Text="{Binding Label}"
-                           VerticalOptions="Center" />
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout>
+                    <Label Text="Compte bancaire" Style="{StaticResource LabelItem}" />
+                    <Entry Placeholder="Label" Text="{Binding Label}" Style="{StaticResource EntryEdit}" />
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Carte Balance -->
-            <Border StrokeShape="RoundRectangle 24"
-                    BackgroundColor="#E8F2FF"
-                    Padding="16">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Account Number"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout>
+                    <Label Text="Account Number" Style="{StaticResource LabelItem}" />
+                    <Entry Placeholder="Identifiant" Text="{Binding AccountNo}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
 
-                    <Entry 
-                            Grid.Column="1"
-                            Placeholder="Identifiant"
-                            Text="{Binding AccountNo}"
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout>
+                    <Label Text="Organisme" Style="{StaticResource LabelItem}" />
+                    <Grid ColumnDefinitions="*,40">
+                        <Picker 
+                            ItemsSource="{Binding Organisms}"
+                            SelectedItem="{Binding SelectedOrganism, Mode=TwoWay}"
                             />
-
+                        <Button Grid.Column="1" Style="{StaticResource ButtonSelection}" Command="{Binding ClickOrganism}"/>
+                    </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Border StrokeShape="RoundRectangle 24"
-                    BackgroundColor="#EEF8E8"
-                    Padding="16">
+            <Border Style="{StaticResource StyleBorderEdit}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="Date de début"
-                           FontSize="18"
-                           FontAttributes="Bold" />
-
-                    <DatePicker Date="{Binding StartDate, Mode=TwoWay}"
-                                Format="dd/MM/yyyy" />
+                    <Label Text="Date de début" Style="{StaticResource LabelItem}" />
+                    <DatePicker Date="{Binding StartDate, Mode=TwoWay}" Format="dd/MM/yyyy" />
                 </VerticalStackLayout>
             </Border>
 
-            <Border StrokeShape="RoundRectangle 24"
-                    BackgroundColor="#EEF8E8"
-                    Padding="16">
+            <Border Style="{StaticResource StyleBorderEdit}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="Date de fin"
-                           FontSize="18"
-                           FontAttributes="Bold" />
-
-                    <DatePicker Date="{Binding EndDate, Mode=TwoWay}"
-                                Format="dd/MM/yyyy" />
+                    <Label Text="Date de fin" Style="{StaticResource LabelItem}" />
+                    <DatePicker Date="{Binding EndDate, Mode=TwoWay}" Format="dd/MM/yyyy" />
                 </VerticalStackLayout>
             </Border>
 
-            <Border StrokeShape="RoundRectangle 24"
-                    BackgroundColor="#EEF8E8"
-                    Padding="16">
+            <Border Style="{StaticResource StyleBorderEdit}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="🏷️ Type de compte" FontAttributes="Bold" />
-
+                    <Label Text="🏷️ Type de compte" Style="{StaticResource LabelItem}" />
                     <Button 
                         Margin="0,0,0,10"
                         Text="{Binding SelectedAccountType, Converter={StaticResource AccountTypeToTextConverter}}"
@@ -97,29 +76,24 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Grid  ColumnDefinitions="*, *, *" >
-                <Button Grid.Column="0"
-                    Margin="0,0,12,0"
-                    Text="Enregistrer"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding SaveCommand}" />
+            <Grid HorizontalOptions="Center" Margin="12">
+                <Border Style="{StaticResource StyleBorderValidation}">
+                    <HorizontalStackLayout Margin="0" Spacing="24">
+                        <Button 
+                           Style="{StaticResource ButtonValidation}"
+                           Command="{Binding SaveCommand}" />
 
-                <Button Text="Annuler" Grid.Column="1"
-                    Margin="12,0,12,0"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding CancelCommand}" />
+                        <Button 
+                           Style="{StaticResource ButtonAnnuler}"
+                           Command="{Binding CancelCommand}" />
 
-                <Button Text="Supprimer" Grid.Column="2"
-                    Margin="12,0,0,0"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding DeleteCommand}" />
+                        <Button 
+                           Style="{StaticResource ButtonValidation}"
+                           Text="♻️"
+                           Command="{Binding DeleteCommand}" />
 
+                    </HorizontalStackLayout>
+                </Border>
             </Grid>
             
         </VerticalStackLayout>

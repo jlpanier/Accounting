@@ -32,6 +32,12 @@ namespace Main
             Routing.RegisterRoute(nameof(HistoricBalancePage), typeof(HistoricBalancePage));
             Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
             Routing.RegisterRoute(nameof(EditSettingPage), typeof(EditSettingPage));
+            Routing.RegisterRoute(nameof(DefinitionTaxLinesPage), typeof(DefinitionTaxLinesPage));
+            Routing.RegisterRoute(nameof(TaxPage), typeof(TaxPage));
+            Routing.RegisterRoute(nameof(EditDefinitionTaxLinePage), typeof(EditDefinitionTaxLinePage));
+            Routing.RegisterRoute(nameof(EditLineDeclarationPage), typeof(EditLineDeclarationPage));
+            Routing.RegisterRoute(nameof(ListOrganismPage), typeof(ListOrganismPage));
+            Routing.RegisterRoute(nameof(EditOrganismPage), typeof(EditOrganismPage));
         }
 
         public static async Task DisplaySnackbarAsync(string message)

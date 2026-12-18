@@ -56,7 +56,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditSettingPage)}", new Dictionary<string, object>
             {
-                ["Key"] = 0,
+                [App.Key] = 0,
             });
         }
 
@@ -67,7 +67,7 @@ namespace Main.ViewModels
         {
             await Shell.Current.GoToAsync($"{nameof(EditSettingPage)}", new Dictionary<string, object>
             {
-                ["Key"] = item.Key,
+                [App.Key] = item.Key,
             });
         }
 

@@ -1,13 +1,25 @@
 ﻿using Business;
+using CommunityToolkit.Maui.Extensions;
 using FFImageLoading.Helpers;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+
 
 
 namespace Main.ViewModels
 {
     public partial class MainViewModel : BaseAccountViewModel
     {
+        /// <summary>
+        /// Clic sur le bouton du menu
+        /// </summary>
+        public ICommand ClicMenu => new Command(OnMenu);
+
+        /// <summary>
+        /// Ajout d'un compte 
+        /// </summary>
+        public ICommand ClickDateCommand => new Command(OnDate);
+
         /// <summary>
         /// Ajout d'un compte 
         /// </summary>
@@ -21,18 +33,27 @@ namespace Main.ViewModels
         /// <summary>
         /// Révélation de la base de données 
         /// </summary>
-        public ICommand ClickSendCommand => new Command(OnReveal);
-        
+        public ICommand ClickRevealCommand => new Command(OnReveal);
+
+        /// <summary>
+        /// Révélation de la base de données 
+        /// </summary>
+        public ICommand ClickSendCommand => new Command(OnMail);
 
         /// <summary>
         /// Affichage de la période précédente
         /// </summary>
-        public ICommand PreviousMonthCommand { get; }
+        public ICommand PreviousMonthCommand => new Command(OnPreviousMonth);
 
         /// <summary>
         /// Affichage de la période suivante
         /// </summary>
-        public ICommand NextMonthCommand { get; }
+        public ICommand NextMonthCommand => new Command(OnNextMonth);
+
+        /// <summary>
+        /// Affichage de la période suivante
+        /// </summary>
+        public ICommand ClickTaxCommand => new Command(OnTax);
 
         /// <summary>
         /// Date d'affichage de la période 
@@ -172,12 +193,23 @@ namespace Main.ViewModels
         }
         public ObservableCollection<IBaseAccountViewModel> _accounts = new ObservableCollection<IBaseAccountViewModel>();
 
+        /// <summary>
+        /// VRAI, si le popup menu doit être visible
+        /// </summary>
+        public bool MenuVisible
+        {
+            get => _menuVisible;
+            set
+            {
+                _menuVisible = value;
+                NotifyPropertyChanged(nameof(MenuVisible));
+            }
+        }
+        private bool _menuVisible;
         public MainViewModel()
         {
             Accounts = new ObservableCollection<IBaseAccountViewModel>();
             CurrentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-            PreviousMonthCommand = new Command(OnPreviousMonth);
-            NextMonthCommand = new Command(OnNextMonth);
         }
 
         /// <summary>
@@ -202,6 +234,28 @@ namespace Main.ViewModels
         }
 
         /// <summary>
+        /// Choisir un mois
+        /// </summary>
+        private async void OnDate()
+        {
+            try
+            {
+                var popup = new MonthPickerPopup(CurrentDate);
+                var result = await Shell.Current.CurrentPage.ShowPopupAsync(popup);
+
+                if (result != null && !result.WasDismissedByTappingOutsideOfPopup)
+                {
+                    CurrentDate = popup.SelectedDate;
+                    Load();
+                }
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
         /// Ajout d'un compte    
         /// </summary>
         private async void OnAdd()
@@ -215,6 +269,7 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSettings()
         {
+            MenuVisible = false;
             await Shell.Current.GoToAsync(nameof(SettingsPage));
         }
 
@@ -224,25 +279,78 @@ namespace Main.ViewModels
         private async void OnReveal()
         {
             try
-            { 
+            {
+                MenuVisible = false;
+
                 if (App.Current is App application)
                 {
-                    var destPath = Path.Combine(new DownloadFolderService().GetDownloadFolder(), Path.GetFileName(application.DbFilePath));
-
-                    using (var source = File.OpenRead(application.DbFilePath))
+                    string nameApplication = Business.Settings.Instance.Name.Replace(" ", "_");
+                    var files = Directory.GetFiles(application.FilePath, $"{nameApplication}*.zip");
+                    foreach (var file in files)
                     {
-                        using (var dest = File.OpenWrite(destPath))
-                        {
-                            await source.CopyToAsync(dest);
-                        }
+                        File.Delete(file);
                     }
+#if ANDROID
+                    var filename = $"{nameApplication}_{DateTime.Now.ToString("yyyyMMdd_HHmmss")}.zip";
+                    string zipFile = Path.Combine(DownloadFolderService.GetDownloadFolder(), Path.GetFileName(filename));
+
+                    if (File.Exists(zipFile))
+                    {
+                        File.Delete(zipFile);
+                    }
+
+                    System.IO.Compression.ZipFile.CreateFromDirectory(application.FilePath, zipFile);
+                    await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync($"Le fichier {filename} a été créé avec succès.");
+
+#endif
                 }
-                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(Settings.Instance.DlgDownloads);
+              }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Révélation de la base de données   
+        /// </summary>
+        private async void OnMail()
+        {
+            try
+            {
+                MenuVisible = false;
+
+                await ServiceHelper.GetService<IMailService>()!.SendMailAsync();
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(Business.Settings.Instance.Name, "Mail envoyé avec succès", "Ok");
             }
             catch (Exception ex)
             {
                 await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
+        }
+
+        /// <summary>
+        /// Ecran des impôts 
+        /// </summary>
+        private async void OnTax()
+        {
+            try
+            {
+                MenuVisible = false;
+                await Shell.Current.GoToAsync(nameof(TaxPage));
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Affichage du menu
+        /// </summary>
+        private async void OnMenu()
+        {
+            MenuVisible = !MenuVisible;
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 ﻿using Business;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using FFImageLoading.Helpers;
 
 namespace Main.ViewModels
 {
@@ -216,26 +217,33 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnSave()
         {
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEA account)
+            try
             {
-                var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key);
-                if (double.TryParse(Quantity.Replace('.',','), out double quantity)
-                    && double.TryParse(UnitPrice.Replace('.', ','), out double unitprice)
-                    && double.TryParse(Fees.Replace('.', ','), out double fees)
-                    && double.TryParse(Tax.Replace('.', ','), out double tax))
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEA account)
                 {
-                    if (transaction is null)
+                    var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key);
+                    if (double.TryParse(Quantity.Replace('.', ','), out double quantity)
+                        && double.TryParse(UnitPrice.Replace('.', ','), out double unitprice)
+                        && double.TryParse(Fees.Replace('.', ','), out double fees)
+                        && double.TryParse(Tax.Replace('.', ','), out double tax))
                     {
-                        account.Purchase(SelectedShare.Id, EffectiveOn, quantity, unitprice, fees, tax);
-                    }
-                    else if (transaction is Order transfer)
-                    {
-                        transfer.Save(EffectiveOn, quantity, unitprice, fees, tax);
+                        if (transaction is null)
+                        {
+                            account.Purchase(SelectedShare.Id, EffectiveOn, quantity, unitprice, fees, tax);
+                        }
+                        else if (transaction is Order transfer)
+                        {
+                            transfer.Save(EffectiveOn, quantity, unitprice, fees, tax);
+                        }
                     }
                 }
+                await Shell.Current.GoToAsync("..");
             }
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
         /// <summary>
@@ -251,17 +259,23 @@ namespace Main.ViewModels
         /// </summary>
         private async void OnDelete()
         {
-
-            var bankAccount = BankAccount.GetById(BankAccountId);
-            if (bankAccount is PEA account)
+            try
             {
-                var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key && _.GetType() == typeof(Order));
-                if (transaction is Order order)
+                var bankAccount = BankAccount.GetById(BankAccountId);
+                if (bankAccount is PEA account)
                 {
-                    order.Delete();
+                    var transaction = account.Transactions.FirstOrDefault(_ => _.Id == Key && _.GetType() == typeof(Order));
+                    if (transaction is Order order)
+                    {
+                        order.Delete();
+                    }
                 }
+                await Shell.Current.GoToAsync("..");
             }
-            await Shell.Current.GoToAsync("..");
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
         }
 
     }

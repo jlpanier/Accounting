@@ -11,9 +11,9 @@ public partial class EditScpiPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is EditScpiViewModel vm)
         {
-            if (query.TryGetValue("BankAccountId", out var objId) && objId is int bankAccountId)
+            if (query.TryGetValue(App.BankAccountId, out var objId) && objId is int bankAccountId)
             {
-                if (query.TryGetValue("EffectiveOn", out var objDate) && objDate is DateTime dt)
+                if (query.TryGetValue(App.EffectiveOn, out var objDate) && objDate is DateTime dt)
                 {
                     vm.Init(bankAccountId, dt);
                 }

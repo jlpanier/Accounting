@@ -3,14 +3,17 @@ using Repository.Entities;
 
 namespace Business
 {
+    /// <summary>
+    /// Gestion de l' appartement
+    /// </summary>
     public class Appartement: BaseAccount
     {
         /// <summary>
         /// Création d'une entité appartement
         /// </summary>
-        public static Appartement Create(string label, string accountNo, DateTime dtStart, DateTime dtEnd)
+        public static Appartement Create(string label, string accountNo, int organismId, DateTime dtStart, DateTime dtEnd)
         {
-            var baseaccount = Create(label, accountNo, dtStart, dtEnd, AccountType.Appartment);
+            var baseaccount = BaseAccount.Create(label, accountNo, organismId, dtStart, dtEnd, AccountType.Appartment);
             return new Appartement(baseaccount.Item);
         }
 

@@ -58,13 +58,15 @@
 
     </ContentPage.Resources>
 
-    <ScrollView Margin="10" BackgroundColor="AliceBlue">
+    <Grid>
+        <ScrollView Margin="10" BackgroundColor="AliceBlue">
         <Grid BackgroundColor="AliceBlue" RowDefinitions="Auto, Auto, Auto, Auto, Auto">
 
             <!-- Zone de swipe -->
             <Grid.GestureRecognizers>
                 <SwipeGestureRecognizer Direction="Left" Command="{Binding NextMonthCommand}" />
                 <SwipeGestureRecognizer Direction="Right" Command="{Binding PreviousMonthCommand}" />
+                <TapGestureRecognizer Command="{Binding ClickDateCommand}" CommandParameter="{Binding}" />
             </Grid.GestureRecognizers>
 
             <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto" Padding="0,10">
@@ -207,34 +209,35 @@
                     VerticalOptions="Fill"
                     />
 
-
             </Border>
-
-            <Grid   Grid.Row="4" ColumnDefinitions="*,*,*" Margin="0,24,0,24" >
-                
-                <Button Grid.Column="0"
-                    Margin="0,0,12,0"
-                    Text="Nouveau"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding ClickAddCommandd}" />
-
-                <Button Text="Configuration" Grid.Column="1"
-                    Margin="12,0,12,0"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding ClickSettingsCommand}" />
-
-                <Button Text="Download" Grid.Column="2"
-                    Margin="12,0,12,0"
-                    CornerRadius="12"
-                    BackgroundColor="#4A90E2"
-                    TextColor="White"
-                    Command="{Binding ClickSendCommand}" />
-            </Grid>
             
         </Grid>
     </ScrollView>
+        <!-- ================= -->
+        <!--   BOUTON FIXE     -->
+        <!-- ================= -->
+
+        <Border
+            Background="Transparent"
+            StrokeThickness="0"
+            Stroke="Transparent"
+            Padding="6"
+            VerticalOptions="End"
+            HorizontalOptions="Start"
+            Margin="15,0,0,65"
+            IsVisible="{Binding MenuVisible}">
+
+            <VerticalStackLayout Spacing="6" BackgroundColor="white">
+
+                <Button Text="💸 Impôt" Command="{Binding ClickTaxCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="🆕 Nouveau" Command="{Binding ClickAddCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="📦 Externaliser" Command="{Binding ClickRevealCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="📧 Mail" Command="{Binding ClickSendCommand}" Style="{StaticResource ButtonMenu}" />
+                <Button Text="⚙️ Configuration" Command="{Binding ClickSettingsCommand}" Style="{StaticResource ButtonMenu}" />
+
+            </VerticalStackLayout>
+        </Border>
+        <Button Style="{StaticResource FloatingButtonMenu}" Command="{Binding ClicMenu}" />
+
+    </Grid>
 </ContentPage>

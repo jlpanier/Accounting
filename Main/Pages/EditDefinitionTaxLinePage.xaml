@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Main.Pages.EditDefinitionTaxLinePage"
+             xmlns:vm="clr-namespace:Main.ViewModels"
+             Title="">
+    <ContentPage.BindingContext>
+        <vm:EditDefinitionTaxLineViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout >
+            <Label Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+            <Label Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Déclaration" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Declaration" Text="{Binding Declaration, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Référence" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Référence" Text="{Binding Reference, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Description" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Description" Text="{Binding Description, Mode=TwoWay}" Style="{StaticResource EntryEdit}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Support" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Support" Text="{Binding Support, Mode=TwoWay}" Style="{StaticResource EntryEdit}"/>
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Types de compte concernés" Style="{StaticResource LabelEdit}" />
+
+                    <FlexLayout Direction="Column" BindableLayout.ItemsSource="{Binding AccountTypes}">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <HorizontalStackLayout Spacing="0" Padding="12,0,0,0">
+                                    <CheckBox IsChecked="{Binding IsSelected}" />
+                                    <Label Text="{Binding Display}" Style="{StaticResource LabelItem}" />
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+            
+            <Grid HorizontalOptions="Center" Margin="12">
+                <Border Style="{StaticResource StyleBorderValidation}">
+                    <HorizontalStackLayout Margin="0" Spacing="24">
+                        <Button 
+                            Style="{StaticResource ButtonValidation}"
+                            Command="{Binding ClickSave}" />
+
+                        <Button 
+                            Style="{StaticResource ButtonAnnuler}"
+                            Command="{Binding ClickCancel}" />
+
+                        <Button 
+                            Style="{StaticResource ButtonValidation}"
+                            Text="♻️"
+                            Command="{Binding ClickDelete}" />
+
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

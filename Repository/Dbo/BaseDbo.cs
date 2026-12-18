@@ -75,6 +75,7 @@ namespace Repository.Dbo
             //DropTable<DividendeEntity>();
             //DropTable<PriceShareEntity>();
             //DropTable<MonthlyRentEntity>();
+            //DropTable<DeclarationEntity>();
             CreateTable<AccountEntity>();
             CreateTable<AccountBalanceEntity>();
             CreateTable<PeeEntity>();
@@ -87,6 +88,9 @@ namespace Repository.Dbo
             CreateTable<PriceShareEntity>();
             CreateTable<MonthlyRentEntity>();
             CreateTable<SettingsEntity>();
+            CreateTable<TaxLineDefinitionEntity>();
+            CreateTable<DeclarationEntity>();
+            CreateTable<OrganismEntity>();
         }
 
         /// <summary>
@@ -128,7 +132,7 @@ namespace Repository.Dbo
         /// </summary>
         public int Update(BaseEntity entity)
         {
-            return Db.InsertOrReplace(entity);
+            return Db.Update(entity);
         }
 
         /// <summary>

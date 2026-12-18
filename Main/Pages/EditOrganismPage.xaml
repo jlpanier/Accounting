@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Main.ViewModels"
+             x:Class="Main.Pages.EditOrganismPage"
+             Title="EditOrganismPage">
+    <ContentPage.BindingContext>
+        <vm:EditOrganismViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout >
+            <Label Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+            <Label Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Nom" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Nom" Text="{Binding Name, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Adresse" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Adresse" Text="{Binding Address, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Ville" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Ville" Text="{Binding City, Mode=TwoWay}" Style="{StaticResource EntryEdit}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="Pays" Style="{StaticResource LabelEdit}" />
+                    <Entry Placeholder="Pays" Text="{Binding Country, Mode=TwoWay}" Style="{StaticResource EntryEdit}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid HorizontalOptions="Center" Margin="12">
+                <Border Style="{StaticResource StyleBorderValidation}">
+                    <HorizontalStackLayout Margin="0" Spacing="24">
+                        <Button 
+                            Style="{StaticResource ButtonValidation}"
+                            Command="{Binding ClickSave}" />
+
+                        <Button 
+                            Style="{StaticResource ButtonAnnuler}"
+                            Command="{Binding ClickCancel}" />
+
+                        <Button 
+                            Style="{StaticResource ButtonValidation}"
+                            Text="♻️"
+                            Command="{Binding ClickDelete}" />
+
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

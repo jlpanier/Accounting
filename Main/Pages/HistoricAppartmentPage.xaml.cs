@@ -11,7 +11,7 @@ public partial class HistoricAppartmentPage : ContentPage, IQueryAttributable
     {
         if (BindingContext is HistoricAppartmentViewModel vm)
         {
-            if (query.TryGetValue("BankAccountId", out var objBankAccount) && objBankAccount is int bankAccountId)
+            if (query.TryGetValue(App.BankAccountId, out var objBankAccount) && objBankAccount is int bankAccountId)
             {
                 vm.Init(bankAccountId);
             }
