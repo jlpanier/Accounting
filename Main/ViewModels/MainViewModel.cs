@@ -282,28 +282,25 @@ namespace Main.ViewModels
             {
                 MenuVisible = false;
 
-                if (App.Current is App application)
+                string nameApplication = Business.Settings.Instance.Name.Replace(" ", "_");
+                var files = Directory.GetFiles(Business.Appli.Instance.FilePath, $"{nameApplication}*.zip");
+                foreach (var file in files)
                 {
-                    string nameApplication = Business.Settings.Instance.Name.Replace(" ", "_");
-                    var files = Directory.GetFiles(application.FilePath, $"{nameApplication}*.zip");
-                    foreach (var file in files)
-                    {
-                        File.Delete(file);
-                    }
+                    File.Delete(file);
+                }
 #if ANDROID
-                    var filename = $"{nameApplication}_{DateTime.Now.ToString("yyyyMMdd_HHmmss")}.zip";
-                    string zipFile = Path.Combine(DownloadFolderService.GetDownloadFolder(), Path.GetFileName(filename));
+                var filename = $"{nameApplication}_{DateTime.Now.ToString("yyyyMMdd_HHmmss")}.zip";
+                string zipFile = Path.Combine(DownloadFolderService.GetDownloadFolder(), Path.GetFileName(filename));
 
-                    if (File.Exists(zipFile))
-                    {
-                        File.Delete(zipFile);
-                    }
+                if (File.Exists(zipFile))
+                {
+                    File.Delete(zipFile);
+                }
 
-                    System.IO.Compression.ZipFile.CreateFromDirectory(application.FilePath, zipFile);
-                    await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync($"Le fichier {filename} a été créé avec succès.");
+                System.IO.Compression.ZipFile.CreateFromDirectory(Business.Appli.Instance.FilePath, zipFile);
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync($"Le fichier {filename} a été créé avec succès.");
 
 #endif
-                }
               }
             catch (Exception ex)
             {

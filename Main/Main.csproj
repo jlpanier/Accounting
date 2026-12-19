@@ -86,6 +86,10 @@
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
+	<ItemGroup Condition="$(TargetFramework.Contains('-android'))">
+		<AndroidResource  Include="Platforms\Android\Resources\xml\file_paths.xml" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="14.2.2" />
 		<PackageReference Include="CommunityToolkit.Maui.Markup" Version="8.0.0" />
@@ -126,6 +130,9 @@
 	  <Compile Update="Pages\EditDefinitionTaxLinePage.xaml.cs">
 	    <DependentUpon>EditDefinitionTaxLinePage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Pages\EditDocumentFiscalPage.xaml.cs">
+	    <DependentUpon>EditDocumentFiscalPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Pages\ListOrganismPage.xaml.cs">
 	    <DependentUpon>ListOrganismPage.xaml</DependentUpon>
 	  </Compile>
@@ -148,6 +155,9 @@
 
 	<ItemGroup>
 	  <MauiXaml Update="Pages\EditDividendePeaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\EditDocumentFiscalPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditLineDeclarationPage.xaml">
@@ -253,6 +263,15 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Templates\ScpiTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\TaxDeclarationView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\TaxDocumentView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Templates\TaxImpositionView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

@@ -35,9 +35,6 @@ namespace Business
             [StringValue("Appartement / bien immobilier")]
             [CodeValue("RENT")]
             Appartment,
-            [StringValue("Overview")]
-            [CodeValue("OVW")]
-            Overview
         }
 
         #region Propriétés

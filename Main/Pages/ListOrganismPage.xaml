@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Main.ViewModels"
              x:Class="Main.Pages.ListOrganismPage"
-             Title="ListeOrganismPage">
+             Title="Organismes financiés">
     <ContentPage.BindingContext>
         <vm:ListOrganismViewModel />
     </ContentPage.BindingContext>
