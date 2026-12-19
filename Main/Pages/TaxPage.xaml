@@ -46,22 +46,95 @@
     </ContentPage.Resources>
 
     <Grid>
-        <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0,12,0,0" Padding="0">
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,12,0,0" Padding="0">
 
             <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
             <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
 
-            <Border Grid.Row="2" Margin="12" Style="{StaticResource StyleBorder}">
+            <Grid Grid.Row="2" ColumnDefinitions="150,150,150" ColumnSpacing="4" Margin="12,24,12,0">
 
-                <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0" ItemTemplate="{StaticResource DeclarationSelector}">
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="6" />
-                    </CollectionView.ItemsLayout>
-                </CollectionView>
+                <Grid Grid.Column="0" RowDefinitions="Auto,Auto">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaxViewModel}}, Path=ClickDeclaration}"
+                            CommandParameter="{Binding .}" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Row="0" Text="Déclaration" Style="{StaticResource LabelTab}" >
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsDeclarationVisible}" Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource Primary}"/>
+                                <Setter Property="FontAttributes" Value="None"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <BoxView Grid.Row="1" Style="{StaticResource BoxviewTab}">
+                        <BoxView.Triggers>
+                            <DataTrigger TargetType="BoxView" Binding="{Binding IsDeclarationVisible}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}"/>
+                                <Setter Property="Background" Value="{StaticResource Primary}"/>
+                            </DataTrigger>
+                        </BoxView.Triggers>
+                    </BoxView>
+                </Grid>
 
-            </Border>
+                <Grid Grid.Column="1" RowDefinitions="Auto,Auto">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaxViewModel}}, Path=ClickDocument}"
+                            CommandParameter="{Binding .}" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Row="0" Text="Documents" Style="{StaticResource LabelTab}" >
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsDocumentVisible}" Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource Primary}"/>
+                                <Setter Property="FontAttributes" Value="None"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <BoxView Grid.Row="1" Style="{StaticResource BoxviewTab}">
+                        <BoxView.Triggers>
+                            <DataTrigger TargetType="BoxView" Binding="{Binding IsDocumentVisible}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}"/>
+                                <Setter Property="Background" Value="{StaticResource Primary}"/>
+                            </DataTrigger>
+                        </BoxView.Triggers>
+                    </BoxView>
+                </Grid>
 
-    
+                <Grid Grid.Column="2" RowDefinitions="Auto,Auto">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaxViewModel}}, Path=ClickImposition}"
+                            CommandParameter="{Binding .}" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Row="0" Text="Avis d'imposition" Style="{StaticResource LabelTab}" >
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsImpositionVisible}" Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource Primary}"/>
+                                <Setter Property="FontAttributes" Value="None"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <BoxView Grid.Row="1" Style="{StaticResource BoxviewTab}">
+                        <BoxView.Triggers>
+                            <DataTrigger TargetType="BoxView" Binding="{Binding IsImpositionVisible}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}"/>
+                                <Setter Property="Background" Value="{StaticResource Primary}"/>
+                            </DataTrigger>
+                        </BoxView.Triggers>
+                    </BoxView>
+                </Grid>
+
+            </Grid>
+
+            <Grid Grid.Row="3">
+                <templates:TaxDeclarationView IsVisible="{Binding IsDeclarationVisible}" />
+
+                <templates:TaxDocumentView IsVisible="{Binding IsDocumentVisible}" />
+
+                <templates:TaxImpositionView IsVisible="{Binding IsImpositionVisible}" />
+
+            </Grid>
         </Grid>
 
         <Button Margin="0,0,12,6" Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClickTaxDefinition}" />

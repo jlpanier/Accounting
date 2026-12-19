@@ -10,10 +10,33 @@ namespace Main.ViewModels
     /// </summary>
     public class TaxViewModel : BaseViewModel
     {
+        public enum TabPage { Declaration, Document, Imposition }
+
+        #region Evenements
+
+        /// <summary>
+        /// Affichage de la déclaration des impôts
+        /// </summary>
+        public ICommand ClickDeclaration => new Command(OnViewDeclaration);
+
+        /// <summary>
+        /// Affichage des documents liés à la taxes des impôts
+        /// </summary>
+        public ICommand ClickDocument => new Command(OnViewDocument);
+
+        /// <summary>
+        /// Affichage de l'avis de déclaration liés à la taxes des impôts
+        /// </summary>
+        public ICommand ClickImposition => new Command(OnViewImposition);
+
         /// <summary>
         /// Affichage des lignes de déclaration des revenus d'impôt
         /// </summary>
         public ICommand ClickTaxDefinition => new Command(OnViewTaxDefinition);
+
+        #endregion
+
+        #region Propriétés
 
         /// <summary>
         /// Objet de la tax de déclaration des revenus d'impôt
@@ -45,6 +68,78 @@ namespace Main.ViewModels
         private ObservableCollection<IDeclarationViewModel> _declarations = new ObservableCollection<IDeclarationViewModel>();
 
         /// <summary>
+        /// VRAI si la page tab de déclaration est visible
+        /// </summary>
+        public bool IsDeclarationVisible 
+        { 
+            get => _isDeclarationVisible;
+            set
+            {
+                if (_isDeclarationVisible!=value)
+                {
+                    _isDeclarationVisible = value;
+                    NotifyPropertyChanged(nameof(IsDeclarationVisible));
+                }
+            }
+        }
+        private bool _isDeclarationVisible;
+
+        /// <summary>
+        /// VRAI si la page tab des documents est visible
+        /// </summary>
+        public bool IsDocumentVisible
+        {
+            get => _isDocumentVisible;
+            set
+            {
+                if (_isDocumentVisible != value)
+                {
+                    _isDocumentVisible = value;
+                    NotifyPropertyChanged(nameof(IsDocumentVisible));
+                }
+            }
+        }
+        private bool _isDocumentVisible;
+
+        /// <summary>
+        /// VRAI si la page tab de l'imposition est visible
+        /// </summary>
+        public bool IsImpositionVisible
+        {
+            get => _isImpositionVisible;
+            set
+            {
+                if (_isImpositionVisible != value)
+                {
+                    _isImpositionVisible = value;
+                    NotifyPropertyChanged(nameof(IsImpositionVisible));
+                }
+            }
+        }
+        private bool _isImpositionVisible;
+
+        /// <summary>
+        /// Tab affiché
+        /// </summary>
+        private TabPage CurrentTabPage
+        {
+            get => _currentTabPage;
+            set
+            {
+                if (value!= _currentTabPage)
+                {
+                    _currentTabPage = value;
+                    IsDeclarationVisible = _currentTabPage == TabPage.Declaration;
+                    IsDocumentVisible = _currentTabPage == TabPage.Document;
+                    IsImpositionVisible = _currentTabPage == TabPage.Imposition;
+                }
+            }
+        }
+        private TabPage _currentTabPage = TabPage.Imposition;
+
+        #endregion
+
+        /// <summary>
         /// Constructeur
         /// </summary>
         public TaxViewModel()
@@ -59,6 +154,7 @@ namespace Main.ViewModels
         {
             Tax.Load();
             Declarations = new ObservableCollection<IDeclarationViewModel>(From(Tax.Declarations));
+            CurrentTabPage = TabPage.Declaration;
         }
 
         private static List<IDeclarationViewModel> From(List<TaxDeclaration> declarations)
@@ -116,6 +212,51 @@ namespace Main.ViewModels
             try
             {
                 await Shell.Current.GoToAsync(nameof(DefinitionTaxLinesPage));
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Visualisation des lignes de la déclaration des revenus d'impôt 
+        /// </summary>
+        private async void OnViewDeclaration()
+        {
+            try
+            {
+                CurrentTabPage = TabPage.Declaration;
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Visualisation des documents liés à la déclaration des revenus d'impôt 
+        /// </summary>
+        private async void OnViewDocument()
+        {
+            try
+            {
+                CurrentTabPage = TabPage.Document;
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Visualisation du calcul d'imposition liés à la déclaration des revenus d'impôt 
+        /// </summary>
+        private async void OnViewImposition()
+        {
+            try
+            {
+                CurrentTabPage = TabPage.Imposition;
             }
             catch (Exception ex)
             {

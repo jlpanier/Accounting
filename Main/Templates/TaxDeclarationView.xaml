@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Main.ViewModels"
+    xmlns:selectors="clr-namespace:Main.Templates"
+    xmlns:templates="clr-namespace:Main.Templates"
+    x:Class="Main.Templates.TaxDeclarationView">
+
+    <ContentView.Resources>
+
+        <!-- ===================== -->
+        <!--   TEMPLATES PAR TYPE  -->
+        <!-- ===================== -->
+
+        <DataTemplate x:Key="DeclarationHeaderTemplate">
+            <templates:DeclarationHeaderTemplate />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationItemTemplate">
+            <templates:DeclarationItemTemplate />
+        </DataTemplate>
+
+        <DataTemplate x:Key="DeclarationSubItemTemplate">
+            <templates:DeclarationSubItemTemplate />
+        </DataTemplate>
+
+
+
+        <!-- ===================== -->
+        <!--   TEMPLATE SELECTOR   -->
+        <!-- ===================== -->
+
+        <selectors:DeclarationTemplateSelector 
+            x:Key="DeclarationSelector"
+            DeclarationHeaderTemplate="{StaticResource DeclarationHeaderTemplate}" 
+            DeclarationItemTemplate="{StaticResource DeclarationItemTemplate}" 
+            DeclarationSubItemTemplate="{StaticResource DeclarationSubItemTemplate}" 
+            />
+
+    </ContentView.Resources>
+
+    <Grid>
+
+        <Border Grid.Row="3" Margin="12" Style="{StaticResource StyleBorder}">
+
+            <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0" ItemTemplate="{StaticResource DeclarationSelector}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="6" />
+                </CollectionView.ItemsLayout>
+            </CollectionView>
+
+        </Border>
+
+
+        <Button Margin="0,0,12,6" Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClickTaxDefinition}" />
+
+    </Grid>
+</ContentView>
