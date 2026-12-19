@@ -42,7 +42,7 @@
 
     <Grid>
 
-        <Border Grid.Row="3" Margin="12" Style="{StaticResource StyleBorder}">
+        <Border Margin="12" Style="{StaticResource StyleBorder}">
 
             <CollectionView ItemsSource="{Binding Declarations}" SelectionMode="None" Margin="0" ItemTemplate="{StaticResource DeclarationSelector}">
                 <CollectionView.ItemsLayout>

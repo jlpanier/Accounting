@@ -17,6 +17,16 @@ namespace Main.ViewModels
         /// <summary>
         /// Affichage de la déclaration des impôts
         /// </summary>
+        public ICommand ClickAddDocument => new Command(OnClickAddDocument);
+
+        /// <summary>
+        /// Affichage de la déclaration des impôts
+        /// </summary>
+        public ICommand ClickEditDocument => new Command<Document>(OnClickEditDocument);
+
+        /// <summary>
+        /// Affichage de la déclaration des impôts
+        /// </summary>
         public ICommand ClickDeclaration => new Command(OnViewDeclaration);
 
         /// <summary>
@@ -66,6 +76,20 @@ namespace Main.ViewModels
             }
         }
         private ObservableCollection<IDeclarationViewModel> _declarations = new ObservableCollection<IDeclarationViewModel>();
+
+        /// <summary>
+        /// Lignes des documents liés à la déclaration des revenus d'impôt
+        /// </summary>
+        public ObservableCollection<Document> Documents
+        {
+            get => _documents;
+            private set
+            {
+                _documents = value;
+                NotifyPropertyChanged(nameof(Documents));
+            }
+        }
+        private ObservableCollection<Document> _documents = new ObservableCollection<Document>();
 
         /// <summary>
         /// VRAI si la page tab de déclaration est visible
@@ -154,6 +178,7 @@ namespace Main.ViewModels
         {
             Tax.Load();
             Declarations = new ObservableCollection<IDeclarationViewModel>(From(Tax.Declarations));
+            Documents = new ObservableCollection<Document>(Document.All.Where(_ => _.Year == Tax.Year));
             CurrentTabPage = TabPage.Declaration;
         }
 
@@ -257,6 +282,44 @@ namespace Main.ViewModels
             try
             {
                 CurrentTabPage = TabPage.Imposition;
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Visualisation du calcul d'imposition liés à la déclaration des revenus d'impôt 
+        /// </summary>
+        private async void OnClickAddDocument()
+        {
+            try
+            {
+                await Shell.Current.GoToAsync(nameof(EditDocumentFiscalPage), new Dictionary<string, object>
+                {
+                    { App.Year, Tax.Year }
+                });
+
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Visualisation du calcul d'imposition liés à la déclaration des revenus d'impôt 
+        /// </summary>
+        private async void OnClickEditDocument(Document doc)
+        {
+            try
+            {
+                await Shell.Current.GoToAsync(nameof(EditDocumentFiscalPage), new Dictionary<string, object>
+                {
+                    { App.FilePath, doc.FilePath }
+                });
+
             }
             catch (Exception ex)
             {

@@ -12,46 +12,13 @@
         <vm:TaxViewModel />
     </ContentPage.BindingContext>
 
-    <ContentPage.Resources>
-
-        <!-- ===================== -->
-        <!--   TEMPLATES PAR TYPE  -->
-        <!-- ===================== -->
-
-        <DataTemplate x:Key="DeclarationHeaderTemplate">
-            <templates:DeclarationHeaderTemplate />
-        </DataTemplate>
-
-        <DataTemplate x:Key="DeclarationItemTemplate">
-            <templates:DeclarationItemTemplate />
-        </DataTemplate>
-        
-        <DataTemplate x:Key="DeclarationSubItemTemplate">
-            <templates:DeclarationSubItemTemplate />
-        </DataTemplate>
-
-
-
-        <!-- ===================== -->
-        <!--   TEMPLATE SELECTOR   -->
-        <!-- ===================== -->
-
-        <selectors:DeclarationTemplateSelector 
-            x:Key="DeclarationSelector"
-            DeclarationHeaderTemplate="{StaticResource DeclarationHeaderTemplate}" 
-            DeclarationItemTemplate="{StaticResource DeclarationItemTemplate}" 
-            DeclarationSubItemTemplate="{StaticResource DeclarationSubItemTemplate}" 
-            />
-
-    </ContentPage.Resources>
-
     <Grid>
         <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,12,0,0" Padding="0">
 
             <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
             <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
 
-            <Grid Grid.Row="2" ColumnDefinitions="150,150,150" ColumnSpacing="4" Margin="12,24,12,0">
+            <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="4" Margin="12,24,12,0">
 
                 <Grid Grid.Column="0" RowDefinitions="Auto,Auto">
                     <Grid.GestureRecognizers>
@@ -137,7 +104,6 @@
             </Grid>
         </Grid>
 
-        <Button Margin="0,0,12,6" Style="{StaticResource FloatingButtonMenu}" HorizontalOptions="End" Command="{Binding ClickTaxDefinition}" />
 
     </Grid>
 

@@ -7,12 +7,20 @@ namespace Main
     public partial class App : Application
     {
         public const string BankAccountId = "BankAccountId";
+
+        public const string OrganismId = "KeyId²";
+
         public const string EffectiveOn = "EffectiveOn";
 
         public const string AccountTypes = "AccountTypes";
 
+        public const string Year = "Year";
+
         public const string Key = "Key";
+
         public const string ShareId = "ShareId";
+
+        public const string FilePath = "FilePath";
 
         public App()
         {
@@ -23,33 +31,7 @@ namespace Main
         {
             try
             {
-                AppPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.Personal);
-                DbPath = Path.Combine(AppPath, "db");
-                ImagePath = Path.Combine(AppPath, "images");
-                FilePath = Path.Combine(AppPath, "file");
-                TmpPath = Path.Combine(AppPath, "tmp");
-                MapPath = Path.Combine(AppPath, "maps");
-                DbFilePath = Path.Combine(DbPath, BaseDbo.DatabaseName);
-
-                Directory.CreateDirectory(AppPath);
-                Directory.CreateDirectory(DbPath);
-                Directory.CreateDirectory(FilePath);
-                Directory.CreateDirectory(TmpPath);
-                Directory.CreateDirectory(ImagePath);
-                Directory.CreateDirectory(MapPath);
-
-                DatabaseAccess.Instance.Init(DbFilePath);
-
-                //if(!BankAccount.Accounts.Any())
-                //{
-                //    // Initialize default accounts or perform other necessary setup
-                //    Business.Default.Init();
-                //}
-            }
-            catch (FileNotFoundException)
-            {
-                var asset = ServiceHelper.GetService<IAssetService>();
-                await asset.CopyAssetAsync(BaseDbo.DatabaseName, DbPath);
+                _ = Appli.Instance.InitialiseAsync();
             }
             catch (Exception ex)
             {
@@ -57,7 +39,7 @@ namespace Main
                 if (!DatabaseAccess.Instance.IsReady())
                 {
                     var asset = ServiceHelper.GetService<IAssetService>();
-                    await asset.CopyAssetAsync(BaseDbo.DatabaseName, DbPath);
+                    await asset.CopyAssetAsync(BaseDbo.DatabaseName, Appli.Instance.DbPath);
                 }
             }
         }
@@ -68,40 +50,5 @@ namespace Main
             _ = InitialiseAsync();
             return window;
         }
-
-        /// <summary>
-        /// Répertoire interne de l'application
-        /// </summary>
-        public string AppPath { get; private set; } = "";
-
-        /// <summary>
-        /// Répertoire de stockage des cartes
-        /// </summary>
-        public string MapPath { get; private set; } = "";
-
-        /// <summary>
-        /// Chemin des images 
-        /// </summary>
-        public string ImagePath { get; private set; } = "";
-
-        /// <summary>
-        /// Chemin de la base de données
-        /// </summary>
-        public string DbPath { get; private set; } = "";
-
-        /// <summary>
-        /// Chemin complet de la base de données
-        /// </summary>
-        public string DbFilePath { get; private set; } = "";
-
-        /// <summary>
-        /// Chemin de partage des fichiers
-        /// </summary>
-        public string FilePath { get; private set; } = "";
-
-        /// <summary>
-        /// Chemin temporaire des fichiers
-        /// </summary>
-        public string TmpPath { get; private set; } = "";
     }
 }

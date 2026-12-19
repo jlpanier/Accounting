@@ -24,30 +24,27 @@ namespace Main.Services
                 TextBody = $"cf. pièce jointe."
             };
 
-            if (App.Current is App application)
+            string nameApplication = Business.Settings.Instance.Name.Replace(" ", "_");
+            var files = System.IO.Directory.GetFiles(Business.Appli.Instance.FilePath, $"{nameApplication}*.zip");
+            foreach (var file in files)
             {
-                string nameApplication = Business.Settings.Instance.Name.Replace(" ", "_");
-                var files = System.IO.Directory.GetFiles(application.FilePath, $"{nameApplication}*.zip");
-                foreach (var file in files)
-                {
-                    File.Delete(file);
-                }
-#if ANDROID
-                var filename = $"{nameApplication}_{DateTime.Now.ToString("yyyyMMdd_HHmmss")}.zip";
-                string zipFile = Path.Combine(DownloadFolderService.GetDownloadFolder(), Path.GetFileName(filename));
-
-                if (File.Exists(zipFile))
-                {
-                    File.Delete(zipFile);
-                }
-
-                System.IO.Compression.ZipFile.CreateFromDirectory(application.AppPath, zipFile);
-                if (File.Exists(zipFile))
-                {
-                    builder.Attachments.Add(zipFile);
-                }
-#endif
+                File.Delete(file);
             }
+#if ANDROID
+            var filename = $"{nameApplication}_{DateTime.Now.ToString("yyyyMMdd_HHmmss")}.zip";
+            string zipFile = Path.Combine(DownloadFolderService.GetDownloadFolder(), Path.GetFileName(filename));
+
+            if (File.Exists(zipFile))
+            {
+                File.Delete(zipFile);
+            }
+
+            System.IO.Compression.ZipFile.CreateFromDirectory(Business.Appli.Instance.AppPath, zipFile);
+            if (File.Exists(zipFile))
+            {
+                builder.Attachments.Add(zipFile);
+            }
+#endif
 
             message.Body = builder.ToMessageBody();
 

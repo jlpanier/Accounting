@@ -38,6 +38,7 @@ namespace Main
             Routing.RegisterRoute(nameof(EditLineDeclarationPage), typeof(EditLineDeclarationPage));
             Routing.RegisterRoute(nameof(ListOrganismPage), typeof(ListOrganismPage));
             Routing.RegisterRoute(nameof(EditOrganismPage), typeof(EditOrganismPage));
+            Routing.RegisterRoute(nameof(EditDocumentFiscalPage), typeof(EditDocumentFiscalPage));
         }
 
         public static async Task DisplaySnackbarAsync(string message)

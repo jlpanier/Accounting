@@ -116,7 +116,6 @@ namespace Main.ViewModels
                 {
                     case AccountType.Cheque:
                     case AccountType.Saving:
-                    case AccountType.Overview:
                         break;
                     default:
                         AccountTypes.Add(new AccountTypeItem((AccountType)type));

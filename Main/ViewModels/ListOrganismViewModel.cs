@@ -53,7 +53,14 @@ namespace Main.ViewModels
         /// </summary>
         public ListOrganismViewModel()
         {
-            Organism.All.ForEach(_ => Items.Add(_));
+        }
+
+        /// <summary>
+        /// Constructeur 
+        /// </summary>
+        public void Init()
+        {
+            Items = new ObservableCollection<Organism>(Business.Organism.All);
         }
 
         /// <summary>
