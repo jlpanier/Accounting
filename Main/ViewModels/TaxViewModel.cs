@@ -334,7 +334,7 @@ namespace Main.ViewModels
                 var taux = TaxParameter.Select(Tax.Year,TaxParameterDefinition.TaxParameterCode.Abattement, 10.0);
                 var abattement = (int)(amount1AG * taux / 100);
                 impositions.Add(new TaxImpositionViewModel($"Déduction {taux:N1}% ou frais réels", -abattement));
-                impositions.Add(new TaxImpositionViewModel("Salaires, pensions, rentes nets", amount1AG-abattement));
+                impositions.Add(new TaxImpositionViewModel("Salaires, pensions, rentes nets", amount1AG-abattement, true));
 
 
                 reference = "4BA";
@@ -356,7 +356,7 @@ namespace Main.ViewModels
 
 
                 int amountimpossable = amount1AG - abattement + amount4BA - amount6DE - amount6NS;
-                impositions.Add(new TaxImpositionViewModel($"Revenu imposable", amountimpossable));
+                impositions.Add(new TaxImpositionViewModel($"Revenu imposable", amountimpossable, true));
 
                 reference = "4EA";
                 int amount4EA = (int)Math.Round(declaration.GetTaxAmount(reference));
@@ -391,8 +391,8 @@ namespace Main.ViewModels
                 var tauxeffectif = 100 * impositiontheorique / amountmondiaux;
                 impositions.Add(new TaxImpositionViewModel($"Calcule du taux effectif - 100 x {impositiontheorique:N0} / {amountmondiaux:N0} soit {tauxeffectif:N2}%", tauxeffectif));
                 var amountimpossablefinal = tauxeffectif * amountimpossable / 100.0;
-                impositions.Add(new TaxImpositionViewModel($"Impôt après application du taux effectif - {tauxeffectif:N2}% x {amountimpossable:N0}", amountimpossablefinal));
-                impositions.Add(new TaxImpositionViewModel($"Impôt avant réductions d'impôt", amountimpossablefinal));
+                impositions.Add(new TaxImpositionViewModel($"Impôt après application du taux effectif : {tauxeffectif:N2}% x {amountimpossable:N0}", amountimpossablefinal));
+                impositions.Add(new TaxImpositionViewModel($"Impôt avant réductions d'impôt", amountimpossablefinal, true));
 
                 reference = "8TK";
                 int amount8TK = (int)Math.Round(declaration.GetTaxAmount(reference));
@@ -421,7 +421,7 @@ namespace Main.ViewModels
                 desc = declaration.GetTaxDescription(reference);
                 impositions.Add(new TaxImpositionViewModel(reference, desc, -amount2CK));
                 var totalnet = amountimpossablefinal - creditimpots + impotforfaitaire - amount2CK;
-                impositions.Add(new TaxImpositionViewModel("Total de l'impôt sur le revenu net", totalnet));
+                impositions.Add(new TaxImpositionViewModel("Total de l'impôt sur le revenu net", totalnet, true));
 
                 reference = "8HV";
                 int amount8HV = (int)Math.Round(declaration.GetTaxAmount(reference));
@@ -432,7 +432,7 @@ namespace Main.ViewModels
                 int amount8HW = (int)Math.Round(declaration.GetTaxAmount(reference));
                 desc = declaration.GetTaxDescription(reference);
                 impositions.Add(new TaxImpositionViewModel(reference, desc, -amount8HW));
-                impositions.Add(new TaxImpositionViewModel($"Solde d'impôt sur les revenus {Tax.Year-1}", totalnet - amount8HW - amount8HV));
+                impositions.Add(new TaxImpositionViewModel($"Solde d'impôt sur les revenus {Tax.Year-1}", totalnet - amount8HW - amount8HV, true));
 
                 reference = "4BA";
                 desc = declaration.GetTaxDescription(reference);
@@ -467,8 +467,8 @@ namespace Main.ViewModels
                 desc = declaration.GetTaxDescription(reference);
                 impositions.Add(new TaxImpositionViewModel(reference, desc, -amount8HX));
                 impositions.Add(new TaxImpositionViewModel($"Solde des prélèvements sociaux {Tax.Year - 1}", amountprelevementsociaux - amount8HX));
-                impositions.Add(new TaxImpositionViewModel($"Solde d'impôt sur les revenus {Tax.Year - 1}", totalnet - amount8HW - amount8HV));
-                impositions.Add(new TaxImpositionViewModel($"TOTAL DE VOTRE IMPOSITION NETTE RESTANT A PAYER", totalnet - amount8HW - amount8HV + amountprelevementsociaux - amount8HX));
+                impositions.Add(new TaxImpositionViewModel($"Solde d'impôt sur les revenus {Tax.Year - 1}", totalnet - amount8HW - amount8HV, true));
+                impositions.Add(new TaxImpositionViewModel($"TOTAL DE VOTRE IMPOSITION NETTE RESTANT A PAYER", totalnet - amount8HW - amount8HV + amountprelevementsociaux - amount8HX, true));
                 impositions.Add(new TaxImpositionViewModel("", 0));
             }
             Impositions = new ObservableCollection<TaxImpositionViewModel>(impositions);

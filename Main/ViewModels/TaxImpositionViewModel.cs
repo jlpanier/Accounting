@@ -1,6 +1,4 @@
-﻿using Business;
-
-namespace Main.ViewModels
+﻿namespace Main.ViewModels
 {
     public class TaxImpositionViewModel:BaseViewModel
     {
@@ -22,6 +20,22 @@ namespace Main.ViewModels
         private string _description = "";
 
         /// <summary>
+        /// Description de la ligne
+        /// </summary>
+        public string Reference
+        {
+            get => _reference;
+            set
+            {
+                if (_reference != value)
+                {
+                    _reference = value;
+                    NotifyPropertyChanged(nameof(Reference));
+                }
+            }
+        }
+        private string _reference = "";
+        /// <summary>
         /// Montant en cours
         /// </summary>
         public double Amount
@@ -38,16 +52,26 @@ namespace Main.ViewModels
         }
         private double _amount;
 
-        public TaxImpositionViewModel(string description, double amount)
+        public bool IsTaxCredit => Amount >= 0.0;
+
+        public bool IsImportant { get; private set; }
+
+        public bool IsNotImportant => !IsImportant;
+
+        public TaxImpositionViewModel(string description, double amount, bool isImportant=false)
         {
+            Reference = string.Empty;
             Description = description;
             Amount = amount;
+            IsImportant = isImportant;
         }
 
-        public TaxImpositionViewModel(string reference, string description, double amount)
+        public TaxImpositionViewModel(string reference, string description, double amount, bool isImportant = false)
         {
-            Description = $"[{reference}] → {description}";
+            Reference = reference;
+            Description = description;
             Amount = amount;
+            IsImportant = isImportant;
         }
     }
 }
