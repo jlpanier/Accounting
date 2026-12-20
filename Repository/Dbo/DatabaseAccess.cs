@@ -69,17 +69,6 @@ namespace Repository.Dbo
         }
 
         /// <summary>
-        /// Balances mensuelles d'un compte bancaire
-        /// </summary>
-        public IEnumerable<AccountBalanceEntity> GetMonthlyBalances(int id, DateTime effectiveOn)
-        {
-            lock (dbLock)
-            {
-                return Db.Query<AccountBalanceEntity>("SELECT * FROM ACCOUNT_BALANCE WHERE BankAccountId = ? and Amount = ?", id, effectiveOn);
-            }
-        }
-
-        /// <summary>
         /// Obtenir les transferts bancaires
         /// </summary>
         public IEnumerable<TranferEntity> GetTransfers(int id)
@@ -207,6 +196,28 @@ namespace Repository.Dbo
             lock (dbLock)
             {
                 return Db.Query<OrganismEntity>("SELECT * FROM ORGANISMS");
+            }
+        }
+
+        /// <summary>
+        /// Définition des paramètres fiscaux pour le calcul de l'imposition
+        /// </summary>
+        public IEnumerable<TaxParameterDefinitionEntity> GetTaxParameterDefinition()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<TaxParameterDefinitionEntity>("SELECT * FROM TAX_PARAMETERS_DEFINITION");
+            }
+        }
+
+        /// <summary>
+        /// Définition des paramètres fiscaux pour le calcul de l'imposition
+        /// </summary>
+        public IEnumerable<TaxParameterEntity> GetTaxParameter()
+        {
+            lock (dbLock)
+            {
+                return Db.Query<TaxParameterEntity>("SELECT * FROM TAX_PARAMETERS");
             }
         }
     }

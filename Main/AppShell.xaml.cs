@@ -39,7 +39,9 @@ namespace Main
             Routing.RegisterRoute(nameof(ListOrganismPage), typeof(ListOrganismPage));
             Routing.RegisterRoute(nameof(EditOrganismPage), typeof(EditOrganismPage));
             Routing.RegisterRoute(nameof(EditDocumentFiscalPage), typeof(EditDocumentFiscalPage));
-        }
+            Routing.RegisterRoute(nameof(ListTaxParameterPage), typeof(ListTaxParameterPage));
+            Routing.RegisterRoute(nameof(EditTaxParameterPage), typeof(EditTaxParameterPage));
+         }
 
         public static async Task DisplaySnackbarAsync(string message)
         {

@@ -1,0 +1,58 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Main.ViewModels"
+    x:Class="Main.Pages.ListTaxParameterPage"
+    Title="Paramètre tax">
+    
+    <ContentPage.BindingContext>
+        <vm:ListTaxParameterViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <Label Grid.Row="0"  Text="{Binding Header}" Style="{StaticResource LabelHeader}" Padding="0"/>
+        <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}" Padding="0"/>
+
+        <Border Grid.Row="2" Style="{StaticResource StyleBorder}" Margin="12,24,12,12">
+
+            <CollectionView ItemsSource="{Binding Items}" SelectionMode="None" Margin="0">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="6">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ListTaxParameterViewModel}}, Path=ClickEdit}"
+                                    CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Row="0" Text="{Binding Year}" Style="{StaticResource LabelHeader}" HorizontalOptions="Start"/>
+                                <Label Grid.Row="1" Text="{Binding DescriptionAmountGestionAppartement}" Style="{StaticResource LabelItem}" />
+                                <Label Grid.Row="2" Text="{Binding DescriptionTauxForfaitaire, StringFormat='{0:N1}'}" Style="{StaticResource LabelItem}" />
+                                <Label Grid.Row="3" Text="{Binding DescriptionAbattement}" Style="{StaticResource LabelItem}" />
+                                <Label Grid.Row="4" Text="{Binding DescriptionTranche1}" Style="{StaticResource LabelItem}" />
+                                <Label Grid.Row="5" Text="{Binding DescriptionTranche2}" Style="{StaticResource LabelItem}" />
+                                <Label Grid.Row="6" Text="{Binding DescriptionTranche3}" Style="{StaticResource LabelItem}" />
+                            </Grid>
+                            <BoxView Style="{StaticResource SeparatorLine}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Border>
+
+        <Grid Grid.Row="3" HorizontalOptions="Center" Margin="12">
+            <Border Style="{StaticResource StyleBorderValidation}">
+                <HorizontalStackLayout Margin="12,0,12,0" Spacing="24">
+
+                    <Button Style="{StaticResource ButtonAnnuler}" Command="{Binding ClickCancel}" />
+
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>    

@@ -38,5 +38,27 @@
                 Items.AddRange(TaxItem.GetTaxItems(Year, taxdefinition));
             }
         }
+
+        /// <summary>
+        /// Retourne la tax appliquée à la ligne de la déclaration
+        /// </summary>
+        /// <param name="reference"></param>
+        /// <returns></returns>
+        public double GetTaxAmount(string reference, int bankaccountid = 0, int organismid = 0)
+        {
+            var item = Items.FirstOrDefault(_ => _.Reference == reference && _.BankAccountId == bankaccountid && _.OrganismId == organismid);
+            return item == null ? 0.0 : item.Amount;
+        }
+
+        /// <summary>
+        /// Retourne la description appliquée à la ligne de la déclaration
+        /// </summary>
+        /// <param name="reference"></param>
+        /// <returns></returns>
+        public string GetTaxDescription(string reference, int bankaccountid = 0, int organismid = 0)
+        {
+            var item = Items.FirstOrDefault(_ => _.Reference == reference && _.BankAccountId==bankaccountid && _.OrganismId==organismid);
+            return item == null ? string.Empty : item.Description;
+        }
     }
 }
