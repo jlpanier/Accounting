@@ -6,7 +6,7 @@ namespace Main
 {
     public partial class App : Application
     {
-        public const string BankAccountId = "BankAccountId";
+        public const string BankAccountId = "Description";
 
         public const string OrganismId = "KeyId²";
 
@@ -18,7 +18,7 @@ namespace Main
 
         public const string Key = "Key";
 
-        public const string ShareId = "ShareId";
+        public const string ShareId = "Code";
 
         public const string FilePath = "FilePath";
 

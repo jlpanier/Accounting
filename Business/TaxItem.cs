@@ -546,7 +546,8 @@ namespace Business
             taxitem = SetAmount(year, "2044", "221", "", amount221);
             result.Add(taxitem);
 
-            double amount222 = Settings.Instance.Taxe2047Ligne222 * nbrappartment;
+            var amount = TaxParameter.Select(year, TaxParameterDefinition.TaxParameterCode.AmountGestionAppartement, Settings.Instance.Taxe2047Ligne222);
+            double amount222 = amount * nbrappartment;
             taxitem = SetAmount(year, "2044", "222", "", amount222);
             result.Add(taxitem);
 
@@ -589,10 +590,18 @@ namespace Business
                 if (item is AssuranceVie account)
                 {
                     note += account.Name;
-                    var effectiveOn = account.Balances.Where(_ => _.EffectiveOn < starton).Select(_ => _.EffectiveOn).Max();
-                    startAmount = account.Balances.First(_ => _.EffectiveOn == effectiveOn).Balance;
-                    effectiveOn = account.Balances.Where(_ => _.EffectiveOn < endon).Select(_ => _.EffectiveOn).Max();
-                    endAmount = account.Balances.First(_ => _.EffectiveOn == effectiveOn).Balance;
+                    var balances = account.Balances.Where(_ => _.EffectiveOn < starton);
+                    if (balances.Any())
+                    {
+                        var effectiveOn = balances.Select(_ => _.EffectiveOn).Max();
+                        startAmount = account.Balances.First(_ => _.EffectiveOn == effectiveOn).Balance;
+                    }
+                    balances = account.Balances.Where(_ => _.EffectiveOn < endon);
+                    if (balances.Any())
+                    {
+                        var effectiveOn = balances.Select(_ => _.EffectiveOn).Max();
+                        endAmount = account.Balances.First(_ => _.EffectiveOn == effectiveOn).Balance;
+                    }
                 }
             }
             var amount= endAmount>startAmount ? endAmount - startAmount : 0.0;

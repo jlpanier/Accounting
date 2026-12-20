@@ -1,0 +1,115 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Main.ViewModels"
+    x:Class="Main.Pages.EditTaxParameterPage"
+    Title="Paramètres fiscaux">
+    <ContentPage.BindingContext>
+        <vm:EditTaxParameterViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout >
+            <Label Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+            <Label Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="{Binding AmountGestionAppartementDesc}" Style="{StaticResource LabelEdit}" />
+                    <Entry Text="{Binding AmountGestionAppartement, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="{Binding AbatementDesc}" Style="{StaticResource LabelEdit}" />
+                    <Entry Text="{Binding Abattement, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="{Binding TauxForfaitaireDesc}" Style="{StaticResource LabelEdit}" />
+                    <Entry Text="{Binding TauxForfaitaire, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="{Binding TauxImpositionCSGRDS_Desc}" Style="{StaticResource LabelEdit}" />
+                    <Entry Text="{Binding TauxImpositionCSGRDS, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="{Binding TauxImpositionCSGCRDS_BH_Desc}" Style="{StaticResource LabelEdit}" />
+                    <Entry Text="{Binding TauxImpositionCSGCRDS_BH, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <VerticalStackLayout >
+                    <Label Text="{Binding TauxImpositionPRESOL_Desc}" Style="{StaticResource LabelEdit}" />
+                    <Entry Text="{Binding TauxImpositionPRESOL, Mode=TwoWay}" Style="{StaticResource EntryEdit}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <Grid RowDefinitions="Auto,Auto" ColumnSpacing="6">
+                    <Label Grid.Row="0" Text="{Binding TauxImposition1Desc}" Style="{StaticResource LabelEdit}" />
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="3">
+                        <Label Grid.Column="0" Text="Montant max" Style="{StaticResource LabelItem}" />
+                        <Entry Grid.Column="1" Text="{Binding AmountMaxTranche1, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}"/>
+                        <Label Grid.Column="2" Text="€ imposé à" Style="{StaticResource LabelItem}" />
+                        <Entry Grid.Column="3" Text="{Binding TauxImposition1, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}"/>
+                        <Label Grid.Column="4" Text="%" Style="{StaticResource LabelItem}" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <Grid RowDefinitions="Auto,Auto" ColumnSpacing="6">
+                    <Label Grid.Row="0" Text="{Binding TauxImposition2Desc}" Style="{StaticResource LabelEdit}" />
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="3">
+                        <Label Grid.Column="0" Text="Montant max" Style="{StaticResource LabelItem}" />
+                        <Entry Grid.Column="1" Text="{Binding AmountMaxTranche2, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}"/>
+                        <Label Grid.Column="2" Text="€ imposé à" Style="{StaticResource LabelItem}" />
+                        <Entry Grid.Column="3" Text="{Binding TauxImposition2, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}"/>
+                        <Label Grid.Column="4" Text="%" Style="{StaticResource LabelItem}" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource StyleBorderEdit}">
+                <Grid RowDefinitions="Auto,Auto" ColumnSpacing="6">
+                    <Label Grid.Row="0" Text="{Binding TauxImposition3Desc}" Style="{StaticResource LabelEdit}" />
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="3">
+                        <Label Grid.Column="0" Text="Montant max" Style="{StaticResource LabelItem}" />
+                        <Entry Grid.Column="1" Text="{Binding AmountMaxTranche3, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}"/>
+                        <Label Grid.Column="2" Text="€ imposé à" Style="{StaticResource LabelItem}" />
+                        <Entry Grid.Column="3" Text="{Binding TauxImposition3, Mode=TwoWay}" Keyboard="Numeric" Style="{StaticResource EntryEdit}"/>
+                        <Label Grid.Column="4" Text="%" Style="{StaticResource LabelItem}" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Grid HorizontalOptions="Center" Margin="12">
+                <Border Style="{StaticResource StyleBorderValidation}">
+                    <HorizontalStackLayout Margin="0" Spacing="24">
+                        <Button 
+                           Style="{StaticResource ButtonValidation}"
+                           Command="{Binding ClickSave}" />
+
+                        <Button 
+                           Style="{StaticResource ButtonAnnuler}"
+                           Command="{Binding ClickCancel}" />
+
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

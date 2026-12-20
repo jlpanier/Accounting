@@ -154,11 +154,11 @@ namespace Main.ViewModels
                 //var line = TaxDefinition.All.FirstOrDefault(_ => _.Id == _lineTaxId);
                 //if (line != null)
                 //{
-                //    line.Save(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_ => _.Type));
+                //    line.Save(Code, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_ => _.Type));
                 //}
                 //else
                 //{
-                //    TaxDefinition.Create(Declaration, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_=>_.Type));
+                //    TaxDefinition.Create(Code, Reference, Description, AccountTypes.Where(_ => _.IsSelected).Select(_=>_.Type));
                 //}
                 await Shell.Current.GoToAsync(".."); // Retour à la page précédente
             }
