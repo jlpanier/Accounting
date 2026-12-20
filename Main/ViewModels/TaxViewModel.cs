@@ -15,6 +15,64 @@ namespace Main.ViewModels
         #region Evenements
 
         /// <summary>
+        /// Affichage de la déclaration des impôts de l'année précédante
+        /// </summary>
+        public ICommand ClickPreviousYear => new Command(OnClickPreviousYear);
+
+        /// <summary>
+        /// Affichage de la déclaration des impôts de l'année précédante
+        /// </summary>
+        private async void OnClickPreviousYear()
+        {
+            try
+            {
+                if (Tax.Year > 2000)
+                {
+                    Tax = new Tax(Tax.Year-1);
+                    Tax.Load();
+                    Declarations = new ObservableCollection<IDeclarationViewModel>(From(Tax.Declarations));
+                    Documents = new ObservableCollection<Document>(Document.All.Where(_ => _.Year == Tax.Year));
+                    CurrentTabPage = TabPage.Declaration;
+                    NotifyPropertyChanged(nameof(Header));
+                    NotifyPropertyChanged(nameof(SubHeader));
+                }
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
+        /// Affichage de la déclaration des impôts de l'année précédante
+        /// </summary>
+        public ICommand ClickNextYear => new Command(OnClickNextYear);
+
+        /// <summary>
+        /// Affichage de la déclaration des impôts de l'année précédante
+        /// </summary>
+        private async void OnClickNextYear()
+        {
+            try
+            {
+                if (Tax.Year <= DateTime.Now.Year)
+                {
+                    Tax = new Tax(Tax.Year+1);
+                    Tax.Load();
+                    Declarations = new ObservableCollection<IDeclarationViewModel>(From(Tax.Declarations));
+                    Documents = new ObservableCollection<Document>(Document.All.Where(_ => _.Year == Tax.Year));
+                    CurrentTabPage = TabPage.Declaration;
+                    NotifyPropertyChanged(nameof(Header));
+                    NotifyPropertyChanged(nameof(SubHeader));
+                }
+            }
+            catch (Exception ex)
+            {
+                await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
+            }
+        }
+
+        /// <summary>
         /// Affichage de la déclaration des impôts
         /// </summary>
         public ICommand ClickAddDocument => new Command(OnClickAddDocument);
@@ -37,7 +95,6 @@ namespace Main.ViewModels
                 await ServiceHelper.GetService<IAlertService>()!.ShowAlertAsync(ex);
             }
         }
-
 
         /// <summary>
         /// Affichage de la déclaration des impôts
@@ -171,7 +228,7 @@ namespace Main.ViewModels
         /// <summary>
         /// Objet de la tax de déclaration des revenus d'impôt
         /// </summary>
-        public readonly Tax Tax;
+        public Tax Tax;
 
         /// <summary>
         /// Titre de la page

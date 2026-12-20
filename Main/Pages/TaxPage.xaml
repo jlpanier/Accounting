@@ -15,9 +15,36 @@
     <Grid>
         <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,12,0,0" Padding="0">
 
-            <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
-            <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
-
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,*" Padding="0,10">
+                <Label 
+                    Grid.Column="0" Grid.RowSpan="2"
+                    Text="◁"
+                    FontSize="28"
+                    TextColor="#333"
+                    Padding="12,0,12,0"
+                    HorizontalOptions="End"
+                    VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ClickPreviousYear}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Grid.Row="0" Text="{Binding Header}" Style="{StaticResource LabelHeader}"/>
+                    <Label Grid.Row="1" Text="{Binding SubHeader}" Style="{StaticResource LabelSubHeader}"/>
+                </VerticalStackLayout>
+                <Label 
+                    Grid.Column="2" Grid.RowSpan="2"
+                    Text="▷"
+                    FontSize="28"
+                    TextColor="#333"
+                    Padding="12,0,12,0"
+                    VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ClickNextYear}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+            
             <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="4" Margin="12,24,12,0">
 
                 <Grid Grid.Column="0" RowDefinitions="Auto,Auto">
