@@ -203,7 +203,7 @@
 
     <Style x:Key="LabelItemAmount" TargetType="Label" >
         <Setter Property="Margin" Value="0"/>
-        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontAttributes" Value="Bold"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="HorizontalTextAlignment" Value="End"/>

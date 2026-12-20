@@ -14,9 +14,22 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <VerticalStackLayout Spacing="0">
-                            <Grid ColumnDefinitions="*,Auto" >
+                            <Grid ColumnDefinitions="*,100" >
                                 <Label Grid.Column="0" Text="{Binding Description}" Style="{StaticResource LabelItem}" />
-                                <Label Grid.Column="1" Text="{Binding Amount, StringFormat='{0:N0} €'}" FontAttributes="None" Style="{StaticResource LabelItemAmount}" HorizontalOptions="Start"/>
+                                <VerticalStackLayout Grid.Column="1" >
+                                    <Label  Text="{Binding Amount, StringFormat='{0:N0} €'}" FontAttributes="None" Style="{StaticResource LabelItemAmount}" HorizontalOptions="End">
+                                        <Label.Triggers> 
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsTaxCredit}" Value="False">
+                                                <Setter Property="TextColor" Value="#16A34A" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsImportant}" Value="True">
+                                                <Setter Property="FontAttributes" Value="Bold" />
+                                                <Setter Property="FontSize" Value="16" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label  Margin="0,0,12,0" Text="{Binding Reference}" TextColor="{StaticResource TextSecondary}" FontAttributes="None" FontSize="10" HorizontalOptions="End" VerticalOptions="Start"/>
+                                </VerticalStackLayout>
                             </Grid>
                             <BoxView Style="{StaticResource SeparatorLine}" />
                         </VerticalStackLayout>
